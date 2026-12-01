@@ -231,6 +231,11 @@ time, .tnum { font-variant-numeric: tabular-nums; }
 .prose > :first-child { margin-top: 0; }
 .info .prose > p:first-of-type { font-size: var(--text-lead); line-height: 1.6; }
 .prose ul { padding-left: 1.2em; margin-bottom: var(--space-stack); }
+/* Quotations and poems in program notes: indented, hairline on the left, attribution muted */
+.prose blockquote { margin: 0 0 var(--space-stack); padding-left: var(--space-m); border-left: 1px solid var(--border); }
+.prose blockquote p:last-child { margin-bottom: 0; }
+.prose blockquote cite, .prose .attribution { display: block; font-style: normal; font-size: var(--text-meta); color: var(--text-muted); margin-top: var(--space-related); }
+.prose hr { border: 0; border-top: 1px solid var(--border); margin: var(--space-component) 0; width: var(--space-2xl); }
 
 /* Hero */
 .hero { margin: 0 0 var(--space-section); }

@@ -4,50 +4,33 @@ title: Info
 permalink: "/{{ language.code }}/"
 isHome: true
 showUpcoming: true
-# Placeholder text - replace with real content
 ---
 <!-- lang: en -->
-Florian Wessel is a composer based in Berlin, writing music for ensemble, voices and electronics. This text is a placeholder.
+**Florian Wessel** composes instrumental music, electroacoustic music and works with live electronics. He is particularly interested in the interplay of instrument and electronics in hybrid sound bodies.
 
 ## Biography
 
-Born and raised in Germany, he writes concert music that listens closely to room, material and silence. His pieces have been presented at festivals and concert series across Europe (placeholder).
+He studied composition with Arnulf Herrmann, first for his bachelor’s degree at the Hochschule für Musik “Hanns Eisler” Berlin, then for his master’s at the Hochschule für Musik Saar. His works have been performed by the SWR Symphonieorchester, the Deutsche Radio Philharmonie Saarbrücken Kaiserslautern and the Zafraan Ensemble, among others.
 
-He works regularly with ensembles and performers, often developing pieces over long periods of rehearsal and exchange. Replace this paragraph with your own biography.
+Since 2019 he has been teaching at the Hochschule für Musik Saar, including orchestration, polyphony, electronic music and interdisciplinary composition. In the 2026/27 academic year he is guest professor of composition there.
 
-[Download press photos](#) (placeholder link)
+## Lessons
 
-## Awards
+Private lessons in composition and electronic music as well as music theory, ear training and piano. This includes targeted preparation for entrance exams at music universities and guidance while working on your own pieces and projects.
 
-Composition Prize (placeholder), 2023. Young Artists Scholarship (placeholder), 2021. Residency at an Example Arts Centre (placeholder), 2019.
-
-## Education & Teaching
-
-Studied composition at an Example University of the Arts (placeholder), 2012–2018. Guest lecturer in composition and sound at Example Institute, since 2022 (placeholder).
-
-## Publisher
-
-Works are published by Example Edition (placeholder). For scores and rental material, please get in touch.
+In Saarbrücken or online. Enquiries are welcome by [e-mail](mailto:{{ site.email }}).
 
 <!-- lang: de -->
-Florian Wessel ist Komponist und lebt in Berlin. Er schreibt Musik für Ensemble, Stimmen und Elektronik. Dieser Text ist ein Platzhalter.
+**Florian Wessel** komponiert Instrumentalmusik, elektroakustische Musik und Werke mit Live-Elektronik. Besonders interessiert ihn das Zusammenspiel von Instrument und Elektronik in hybriden Klangkörpern.
 
 ## Biografie
 
-In Deutschland geboren und aufgewachsen, schreibt er Konzertmusik, die genau auf Raum, Material und Stille hört. Seine Stücke wurden bei Festivals und Konzertreihen in ganz Europa aufgeführt (Platzhalter).
+Er studierte Komposition bei Arnulf Herrmann, zunächst im Bachelor an der Hochschule für Musik „Hanns Eisler“ Berlin, dann im Master an der Hochschule für Musik Saar. Seine Werke wurden u. a. vom SWR Symphonieorchester, von der Deutschen Radio Philharmonie Saarbrücken Kaiserslautern und vom Zafraan Ensemble aufgeführt.
 
-Er arbeitet regelmäßig mit Ensembles und Interpreten zusammen und entwickelt Stücke oft über lange Zeiträume von Proben und Austausch. Diesen Absatz durch die eigene Biografie ersetzen.
+Seit 2019 unterrichtet er an der Hochschule für Musik Saar, u. a. Instrumentation, Polyphonie, elektronische Musik und interdisziplinäres Komponieren. Im Studienjahr 2026/27 ist er dort Gastprofessor für Komposition.
 
-[Pressefotos herunterladen](#) (Platzhalter-Link)
+## Unterricht
 
-## Auszeichnungen
+Einzelunterricht in Komposition und elektronischer Musik sowie in Musiktheorie, Gehörbildung und Klavier. Dazu gehören die gezielte Vorbereitung auf Aufnahmeprüfungen an Musikhochschulen und die Begleitung bei der Arbeit an eigenen Stücken und Projekten.
 
-Kompositionspreis (Platzhalter), 2023. Stipendium für junge Künstler (Platzhalter), 2021. Aufenthalt in einem Beispiel-Kunstzentrum (Platzhalter), 2019.
-
-## Ausbildung & Lehre
-
-Kompositionsstudium an einer Beispiel-Hochschule der Künste (Platzhalter), 2012–2018. Gastdozent für Komposition und Klang am Beispiel-Institut, seit 2022 (Platzhalter).
-
-## Verlag
-
-Die Werke erscheinen bei der Beispiel-Edition (Platzhalter). Für Noten und Leihmaterial bitte Kontakt aufnehmen.
+In Saarbrücken oder online. Anfragen gern per [E-Mail](mailto:{{ site.email }}).

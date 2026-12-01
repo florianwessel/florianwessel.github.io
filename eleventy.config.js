@@ -210,9 +210,12 @@ export default function (eleventyConfig) {
 
   // All works, all languages (filter per language with the byLang filter).
   eleventyConfig.addCollection("works", (api) => {
+    // `year` may be a number or text like "2014/2015" or "2012–2016": sort by the last 4-digit year.
+    // An optional `sortYear` overrides this (e.g. "2012, rev. 2014" listed under 2012).
+    const sortYear = (w) => Number(w.data.sortYear ?? (String(w.data.year ?? "").match(/\d{4}/g) || ["0"]).pop());
     const works = api
       .getFilteredByTag("works")
-      .sort((a, b) => b.data.year - a.data.year || String(localize(a.data.title, I18N.default)).localeCompare(String(localize(b.data.title, I18N.default))));
+      .sort((a, b) => sortYear(b) - sortYear(a) || String(localize(a.data.title, I18N.default)).localeCompare(String(localize(b.data.title, I18N.default))));
     return works;
   });
 

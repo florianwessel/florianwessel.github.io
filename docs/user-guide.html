@@ -1,0 +1,1167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>User guide: editing the Florian Wessel website</title>
+<style>
+  :root { --text: #161616; --muted: #6b6b67; --border: #e3e2dd; --surface: #f3f2ee; --accent: #3046c5; --bg: #fafaf8; }
+  @media (prefers-color-scheme: dark) { :root:not(.print) { --text: #ebebe8; --muted: #9b9b96; --border: #2d2d2a; --surface: #1c1c1a; --accent: #9aa8ff; --bg: #111110; } }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.65 "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 52rem; margin: 0 auto; padding: 3rem 1rem 6rem; }
+  h1 { font-size: 2rem; font-weight: 500; line-height: 1.15; letter-spacing: -0.015em; margin: 0 0 .5rem; }
+  h2 { font-size: 1.5rem; font-weight: 500; line-height: 1.2; margin: 3.5rem 0 1rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+  h3 { font-size: 1.125rem; font-weight: 500; margin: 2.25rem 0 .5rem; }
+  p, ul, ol, table, pre, blockquote { margin: 0 0 1rem; }
+  ul, ol { padding-left: 1.4rem; }
+  li { margin-bottom: .25rem; }
+  a { color: var(--accent); }
+  code { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: .875em; background: var(--surface); padding: .1em .35em; border-radius: 3px; }
+  pre { background: var(--surface); padding: 1rem; border-radius: 4px; overflow-x: auto; line-height: 1.5; }
+  pre code { background: none; padding: 0; font-size: .85rem; }
+  table { border-collapse: collapse; width: 100%; font-size: .9375rem; display: block; overflow-x: auto; }
+  th, td { text-align: left; vertical-align: top; padding: .5rem .75rem .5rem 0; border-bottom: 1px solid var(--border); }
+  th { font-weight: 500; color: var(--muted); }
+  blockquote { margin-left: 0; padding: .75rem 1rem; border-left: 3px solid var(--accent); background: var(--surface); }
+  blockquote p:last-child { margin: 0; }
+  hr { display: none; }
+  .updated { color: var(--muted); font-size: .875rem; margin-bottom: 2rem; }
+  @media print {
+    body { font-size: 10.5pt; background: #fff; }
+    main { max-width: none; padding: 0; }
+    h2 { break-before: page; border-top: 0; margin-top: 0; }
+    h2#table-of-contents { break-before: avoid; }
+    h2, h3 { break-after: avoid; }
+    pre, table, blockquote { break-inside: avoid; }
+    a { color: inherit; }
+  }
+  @page { margin: 18mm 16mm; }
+</style>
+</head>
+<body>
+<main>
+<h1 id="user-guide-editing-the-florian-wessel-website">User guide: editing the Florian Wessel website</h1>
+<p class="updated">Last updated: 1 December 2026</p>
+<p>This guide explains how to change and add content on <strong>florianwessel.eu</strong>: works, calendar
+dates, the info page, images, videos and translations. You don't need to know how to program.
+Every change is made by editing plain text files.</p>
+<blockquote>
+<p><strong>Keep in mind:</strong> the examples in this guide are the reference for every feature. The site
+itself may no longer contain an example of a feature (for example an embedded YouTube video),
+so copy from here.</p>
+</blockquote>
+<h2 id="table-of-contents">Table of contents</h2>
+<ol>
+<li><a href="#1-how-the-site-works">How the site works</a></li>
+<li><a href="#2-making-a-change-the-basic-workflow">Making a change: the basic workflow</a></li>
+<li><a href="#3-where-everything-lives">Where everything lives</a></li>
+<li><a href="#4-writing-text-markdown-basics">Writing text: Markdown basics</a></li>
+<li><a href="#5-front-matter-the-settings-at-the-top-of-a-file">Front matter: the settings at the top of a file</a></li>
+<li><a href="#6-translations-english-and-german">Translations (English and German)</a></li>
+<li><a href="#7-works">Works</a></li>
+<li><a href="#8-videos-and-audio">Videos and audio</a></li>
+<li><a href="#9-calendar-dates">Calendar dates</a></li>
+<li><a href="#10-the-info-page-home-page">The info page (home page)</a></li>
+<li><a href="#11-imprint-and-privacy-policy">Imprint and privacy policy</a></li>
+<li><a href="#12-contact-details-and-social-links">Contact details and social links</a></li>
+<li><a href="#13-interface-texts-menus-labels-buttons">Interface texts (menus, labels, buttons)</a></li>
+<li><a href="#14-images-and-media-files">Images and media files</a></li>
+<li><a href="#15-publishing-and-checking-your-changes">Publishing and checking your changes</a></li>
+<li><a href="#16-troubleshooting">Troubleshooting</a></li>
+<li><a href="#17-templates-to-copy">Templates to copy</a></li>
+</ol>
+<hr>
+<h2 id="1-how-the-site-works">1. How the site works</h2>
+<p>The website is built from <strong>text files</strong> stored in a GitHub repository
+(<code>github.com/florianwessel/florianwessel.github.io</code>).</p>
+<ol>
+<li>You edit a text file, for example to add a new work.</li>
+<li>You save the change to GitHub (&quot;commit&quot; and &quot;push&quot;).</li>
+<li>GitHub automatically rebuilds the website and publishes it. This takes about one to two
+minutes.</li>
+</ol>
+<p>There is no login area, database or admin panel. The text files <em>are</em> the website content.</p>
+<p>The site exists in <strong>English and German</strong>. Every page has an English and a German version:</p>
+<ul>
+<li><code>florianwessel.eu/en/…</code> for English</li>
+<li><code>florianwessel.eu/de/…</code> for German</li>
+</ul>
+<p>Visitors who open <code>florianwessel.eu</code> are sent to their browser's language automatically
+(English for everyone whose browser is set to neither German nor English). The small
+<strong>EN · DE</strong> switch in the header and footer changes the language and is remembered.</p>
+<p>You write each piece of content <strong>once</strong>, with both languages in the same file
+(see <a href="#6-translations-english-and-german">Translations</a>).</p>
+<hr>
+<h2 id="2-making-a-change-the-basic-workflow">2. Making a change: the basic workflow</h2>
+<p>You can edit the site in two ways. Both end with the same result.</p>
+<h3 id="option-a-in-the-browser-on-github-easiest-for-small-changes">Option A: in the browser on GitHub (easiest for small changes)</h3>
+<ol>
+<li>Open the repository on github.com and sign in.</li>
+<li>Navigate to the file, for example <code>calendar.yml</code>.</li>
+<li>Click the <strong>pencil icon</strong> (&quot;Edit this file&quot;).</li>
+<li>Make your change.</li>
+<li>Click <strong>Commit changes…</strong>, write a short description (e.g. &quot;Add concert in Hamburg&quot;) and
+confirm.</li>
+<li>Wait one to two minutes, then reload the website.</li>
+</ol>
+<p>To <strong>upload images</strong>, open the <code>media</code> folder on GitHub and use <strong>Add file → Upload files</strong>.
+The images must already be web-ready (see <a href="#14-images-and-media-files">Images and media files</a>).
+Otherwise the automatic check stops the publication. For photos straight from a phone or
+camera, Option B with <code>npm run images</code> is easier.</p>
+<h3 id="option-b-on-your-own-computer-best-for-larger-changes">Option B: on your own computer (best for larger changes)</h3>
+<p>You need the project folder, <a href="https://nodejs.org">Node.js</a> and git installed (one-time setup).</p>
+<ol>
+<li>
+<p>Open a terminal in the project folder.</p>
+</li>
+<li>
+<p>Start the preview: <code>npm start</code></p>
+</li>
+<li>
+<p>Open <strong>http://localhost:8080/</strong> in your browser. The preview updates automatically every
+time you save a file.</p>
+</li>
+<li>
+<p>Edit files in any text editor (e.g. VS Code, Notepad++).</p>
+</li>
+<li>
+<p>When you're happy, publish:</p>
+<pre><code>git add -A
+git commit -m &quot;Short description of the change&quot;
+git push
+</code></pre>
+</li>
+<li>
+<p>Stop the preview with <strong>Ctrl+C</strong>.</p>
+</li>
+</ol>
+<p>The preview is only visible on your computer. Nothing is public until you push.</p>
+<blockquote>
+<p><strong>Windows PowerShell:</strong> if <code>npm start</code> fails with &quot;running scripts is disabled on this
+system&quot;, type <code>npm.cmd start</code> instead (likewise <code>npm.cmd run build</code>). Alternatively use
+Command Prompt or Git Bash, or allow your own scripts once with
+<code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code>.</p>
+</blockquote>
+<hr>
+<h2 id="3-where-everything-lives">3. Where everything lives</h2>
+<table>
+<thead>
+<tr>
+<th>What you want to change</th>
+<th>File or folder</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A work (title, description, images, video…)</td>
+<td><code>works/&lt;name&gt;.md</code>, one file per work</td>
+</tr>
+<tr>
+<td>Concert and performance dates</td>
+<td><code>calendar.yml</code></td>
+</tr>
+<tr>
+<td>Info page text (biography, awards, teaching…)</td>
+<td><code>pages/info.md</code></td>
+</tr>
+<tr>
+<td>Home page photo and portrait</td>
+<td><code>_data/home.yml</code></td>
+</tr>
+<tr>
+<td>Imprint (Impressum)</td>
+<td><code>pages/imprint.md</code></td>
+</tr>
+<tr>
+<td>E-mail address and social media links</td>
+<td><code>_data/site.json</code></td>
+</tr>
+<tr>
+<td>Menu names, labels, button texts, site description</td>
+<td><code>_data/i18n.yml</code></td>
+</tr>
+<tr>
+<td>Images, audio files, short videos (web-ready)</td>
+<td><code>media/</code></td>
+</tr>
+<tr>
+<td>Original photos to prepare with <code>npm run images</code> (private, never published)</td>
+<td><code>import/</code></td>
+</tr>
+<tr>
+<td>Page titles of &quot;Works&quot;, &quot;Complete list&quot;, &quot;Calendar&quot;</td>
+<td><code>pages/works.njk</code>, <code>pages/works-list.njk</code>, <code>pages/calendar.njk</code></td>
+</tr>
+</tbody>
+</table>
+<p>Files and folders you normally <strong>don't</strong> need to touch: <code>_templates/</code> (page layouts),
+<code>css/</code> (design), <code>js/</code>, <code>eleventy.config.js</code>, <code>.github/</code>.</p>
+<hr>
+<h2 id="4-writing-text-markdown-basics">4. Writing text: Markdown basics</h2>
+<p>Longer texts (work descriptions, the biography) are written in <strong>Markdown</strong>, a simple way to
+format text:</p>
+<table>
+<thead>
+<tr>
+<th>You type</th>
+<th>You get</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>**important**</code></td>
+<td><strong>important</strong> (bold)</td>
+</tr>
+<tr>
+<td><code>_score_</code> or <code>*score*</code></td>
+<td><em>score</em> (italic)</td>
+</tr>
+<tr>
+<td><code>[Ensemble X](https://example.com)</code></td>
+<td>a link with the text &quot;Ensemble X&quot;</td>
+</tr>
+<tr>
+<td><code>## Biography</code> on its own line</td>
+<td>a section heading</td>
+</tr>
+<tr>
+<td><code>- item</code> at the start of lines</td>
+<td>a bulleted list</td>
+</tr>
+<tr>
+<td>an empty line</td>
+<td>a new paragraph</td>
+</tr>
+<tr>
+<td><code>\</code> at the end of a line</td>
+<td>a line break within the paragraph (for poems, addresses)</td>
+</tr>
+<tr>
+<td><code>&gt; </code> at the start of lines</td>
+<td>a quotation (indented, with a thin line on the left)</td>
+</tr>
+<tr>
+<td><code>&lt;cite&gt;Name&lt;/cite&gt;</code> inside a quotation</td>
+<td>the author, shown small and grey below the quote</td>
+</tr>
+<tr>
+<td><code>---</code> on its own line (with empty lines around it)</td>
+<td>a short divider line</td>
+</tr>
+</tbody>
+</table>
+<p>Example:</p>
+<pre><code class="language-markdown">A piece for six players and **motorized objects**. Premiered by
+[Ensemble X](https://example.com) at the _Example Festival_.
+
+## Performances
+
+- Berlin, 2024
+- Vienna, 2025
+</code></pre>
+<p>Tips:</p>
+<ul>
+<li>Leave an <strong>empty line</strong> between paragraphs. A single line break is joined into the same
+paragraph.</li>
+<li>On the info page, <code>## Heading</code> creates the small uppercase section titles (like
+&quot;BIOGRAPHY&quot;).</li>
+</ul>
+<h3 id="41-quotations-and-poems">4.1 Quotations and poems</h3>
+<p>Program notes often contain a poem or quotation. Start every line with <code>&gt;</code>, end lines that
+should break with <code>\</code>, and put the author in <code>&lt;cite&gt;…&lt;/cite&gt;</code>:</p>
+<pre><code class="language-markdown">&gt; „Fänd ich den Schatten\
+&gt; Eines süßen Herzens.
+&gt;
+&gt; – Oder mir Jemand\
+&gt; Einen Stern schenkte –“
+&gt;
+&gt; &lt;cite&gt;Else Lasker-Schüler&lt;/cite&gt;
+</code></pre>
+<ul>
+<li>A line containing only <code>&gt;</code> separates stanzas.</li>
+<li>A quotation in its original language that should appear in <strong>every</strong> language goes
+<strong>before</strong> the first <code>&lt;!-- lang: … --&gt;</code> marker (see
+<a href="#62-long-text-language-sections">Long text: language sections</a>). Write it only once.</li>
+</ul>
+<hr>
+<h2 id="5-front-matter-the-settings-at-the-top-of-a-file">5. Front matter: the settings at the top of a file</h2>
+<p>Work files and pages start with a block between two lines of three dashes <code>---</code>. This block is
+called <strong>front matter</strong>. It holds the settings of the page as <code>name: value</code> pairs:</p>
+<pre><code class="language-markdown">---
+title: Night Machine
+year: 2024
+duration: 18'
+---
+Here starts the normal text (Markdown).
+</code></pre>
+<p>Rules (this format is called YAML):</p>
+<ul>
+<li>
+<p>Write <code>name: value</code> with <strong>a space after the colon</strong>.</p>
+</li>
+<li>
+<p><strong>Indentation matters.</strong> Use spaces, never tabs. Lines that belong together are indented by
+the same number of spaces (this guide uses 2).</p>
+</li>
+<li>
+<p>Put text in <strong>quotes</strong> if it contains a colon followed by a space, or starts with a special
+character such as <code>[</code>, <code>{</code>, <code>#</code>, <code>*</code>, <code>&amp;</code>, <code>!</code>, <code>@</code>, <code>%</code> or a quote:
+<code>title: &quot;Night Machine: Reloaded&quot;</code>.</p>
+</li>
+<li>
+<p>Write times in quotes: <code>time: &quot;20:00&quot;</code>.</p>
+</li>
+<li>
+<p>A line starting with <code>#</code> is a comment and is ignored. Useful for notes and for
+temporarily switching something off.</p>
+</li>
+<li>
+<p>Lists can be written on one line, <code>gallery: [a.jpg, b.jpg]</code>, or one item per line:</p>
+<pre><code class="language-yaml">gallery:
+  - a.jpg
+  - b.jpg
+</code></pre>
+</li>
+</ul>
+<hr>
+<h2 id="6-translations-english-and-german">6. Translations (English and German)</h2>
+<p>Each piece of content lives in <strong>one file</strong> that contains both languages. Information that is
+the same in every language (year, images, video link…) is written <strong>once</strong>.</p>
+<h3 id="61-short-fields-plain-value-or-one-value-per-language">6.1 Short fields: plain value or one value per language</h3>
+<p>Every setting in the front matter can be written in two ways:</p>
+<pre><code class="language-yaml"># Same in every language: write it once
+title: Night Machine
+
+# Different per language: one line per language
+instrumentation:
+  en: ensemble of 6 and electronics
+  de: Ensemble (6 Spieler) und Elektronik
+</code></pre>
+<p>A compact one-line form is also allowed:</p>
+<pre><code class="language-yaml">country: { en: Germany, de: Deutschland }
+</code></pre>
+<p>This works for <strong>any</strong> field, including <code>title</code>, <code>instrumentation</code>, <code>credit</code>, <code>video</code> and
+<code>audio</code> (for example a different video per language), and also in <code>calendar.yml</code> and
+<code>_data/home.yml</code>.</p>
+<h3 id="62-long-text-language-sections">6.2 Long text: language sections</h3>
+<p>The text below the front matter is split into language sections with marker lines:</p>
+<pre><code class="language-markdown">---
+title: Night Machine
+---
+&lt;!-- lang: en --&gt;
+A piece for six players and **motorized objects**.
+
+&lt;!-- lang: de --&gt;
+Ein Stück für sechs Spieler und **motorisierte Objekte**.
+</code></pre>
+<ul>
+<li>Write the marker <code>&lt;!-- lang: en --&gt;</code> or <code>&lt;!-- lang: de --&gt;</code> on its own line.</li>
+<li>Everything after a marker belongs to that language, until the next marker.</li>
+<li>Text <strong>before</strong> the first marker appears in all languages (rarely needed).</li>
+<li>A file <strong>without</strong> any markers shows the same text in every language.</li>
+</ul>
+<h3 id="63-missing-translations">6.3 Missing translations</h3>
+<p>If a translation is missing (a field has <code>en:</code> but no <code>de:</code>, or the German section is
+missing), the German page shows the <strong>English text instead</strong>. The site never breaks.</p>
+<p>The build also prints a <strong>warning</strong> that tells you which file needs attention, for example:</p>
+<pre><code>[i18n] ./works/low-tide.md: missing body section for &quot;de&quot;
+[i18n] ./works/low-tide.md: missing &quot;de&quot; for a translated field (has: en)
+</code></pre>
+<p>You see these warnings in the terminal when you run <code>npm start</code> / <code>npm run build</code>, and in the
+build log on GitHub (repository → <strong>Actions</strong> → latest run → <strong>build</strong>).</p>
+<h3 id="64-translating-a-text-that-is-the-same-at-first">6.4 Translating a text that is the same at first</h3>
+<p>If a field is currently the same in both languages, write it once. When you later need a
+translation, turn it into the two-line form:</p>
+<p>Before:</p>
+<pre><code class="language-yaml">title: Field Notes
+</code></pre>
+<p>After:</p>
+<pre><code class="language-yaml">title:
+  en: Field Notes
+  de: Feldnotizen
+</code></pre>
+<h3 id="65-adding-another-language-eg-french">6.5 Adding another language (e.g. French)</h3>
+<ol>
+<li>
+<p>In <code>_data/i18n.yml</code>, add the language to the list and copy the whole <code>en:</code> block under
+<code>strings:</code> as a new <code>fr:</code> block, then translate it:</p>
+<pre><code class="language-yaml">languages:
+  - { code: en, name: English, locale: en-GB }
+  - { code: de, name: Deutsch, locale: de-DE }
+  - { code: fr, name: Français, locale: fr-FR }
+</code></pre>
+</li>
+<li>
+<p>Add <code>fr:</code> values to the translated fields and a <code>&lt;!-- lang: fr --&gt;</code> section to each work
+and page file.</p>
+</li>
+</ol>
+<p>Until everything is translated, French pages show English text and the build lists every
+missing piece as a warning. Use those warnings as your to-do list.</p>
+<hr>
+<h2 id="7-works">7. Works</h2>
+<p>Each work is one file in the <code>works/</code> folder. The <strong>file name</strong> is the work's ID and appears
+in the web address: <code>works/night-machine.md</code> becomes <code>florianwessel.eu/en/works/night-machine/</code>.</p>
+<h3 id="71-add-a-new-work">7.1 Add a new work</h3>
+<ol>
+<li>Create a new file in <code>works/</code>, e.g. <code>works/glass-hours.md</code>.
+<ul>
+<li>Use lowercase letters, numbers and hyphens only. No spaces, no umlauts
+(<code>aehnlich</code> instead of <code>ähnlich</code>).</li>
+</ul>
+</li>
+<li>Copy the <a href="#171-work">work template</a> into it and fill it in.</li>
+<li>Put the images in <code>media/</code> (see <a href="#14-images-and-media-files">Images and media files</a>).</li>
+<li>Preview, then publish.</li>
+</ol>
+<h3 id="72-all-work-settings">7.2 All work settings</h3>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Required</th>
+<th>Translatable</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>title</code></td>
+<td>yes</td>
+<td>yes</td>
+<td>Name of the work</td>
+</tr>
+<tr>
+<td><code>year</code></td>
+<td>yes</td>
+<td>no</td>
+<td>Year of composition: a number (<code>2024</code>) or text in quotes (<code>&quot;2014/2015&quot;</code>, <code>&quot;2012–2016&quot;</code>, <code>&quot;2012, rev. 2014&quot;</code>). Works are sorted by year, newest first, using the <strong>last</strong> year mentioned</td>
+</tr>
+<tr>
+<td><code>sortYear</code></td>
+<td>no</td>
+<td>no</td>
+<td>Overrides the year used for sorting, e.g. <code>sortYear: 2012</code> for <code>&quot;2012, rev. 2014&quot;</code> to list it under 2012</td>
+</tr>
+<tr>
+<td><code>instrumentation</code></td>
+<td>yes</td>
+<td>yes</td>
+<td>Shown under the title in the grid and next to it in the complete list</td>
+</tr>
+<tr>
+<td><code>duration</code></td>
+<td>no</td>
+<td>no</td>
+<td>E.g. <code>18'</code> or <code>ca. 45'</code></td>
+</tr>
+<tr>
+<td><code>featured</code></td>
+<td>no</td>
+<td>no</td>
+<td><code>true</code>: shown as a tile on the <strong>Works</strong> page. <code>false</code> or missing: only in the <strong>Complete list of works</strong> (it still gets its own page)</td>
+</tr>
+<tr>
+<td><code>image</code></td>
+<td>yes for featured works</td>
+<td>no</td>
+<td>Main image: tile on the Works page and the large image at the top of the work page. File name in <code>media/</code></td>
+</tr>
+<tr>
+<td><code>gallery</code></td>
+<td>no</td>
+<td>no</td>
+<td>List of further images shown below the text</td>
+</tr>
+<tr>
+<td><code>video</code></td>
+<td>no</td>
+<td>yes</td>
+<td>YouTube or Vimeo link, or a video file in <code>media/</code> (see <a href="#8-videos-and-audio">Videos and audio</a>)</td>
+</tr>
+<tr>
+<td><code>audio</code></td>
+<td>no</td>
+<td>yes</td>
+<td>SoundCloud link, or an audio file in <code>media/</code></td>
+</tr>
+<tr>
+<td><code>credit</code></td>
+<td>no</td>
+<td>yes</td>
+<td>One line in italics below the text, e.g. &quot;Commissioned by…&quot;</td>
+</tr>
+</tbody>
+</table>
+<p>Below the front matter comes the <strong>description</strong> in Markdown, with language sections.</p>
+<h3 id="73-featured-works-and-the-complete-list">7.3 Featured works and the complete list</h3>
+<ul>
+<li>The <strong>Works</strong> page shows only works with <code>featured: true</code>, as image tiles.</li>
+<li>The <strong>Complete list of works</strong> (linked at the bottom of the Works page) shows <strong>all</strong> works:
+title, instrumentation, duration and year.</li>
+</ul>
+<p>To show an older work only in the list, leave out <code>featured</code> or set <code>featured: false</code>.</p>
+<h3 id="74-gallery">7.4 Gallery</h3>
+<pre><code class="language-yaml">gallery: [night-machine-1.jpg, night-machine-2.jpg, night-machine-3.jpg]
+</code></pre>
+<p>The images appear in a grid below the description (2 columns, 3 on wide screens), cropped to
+4:3.</p>
+<h3 id="75-performances-on-a-work-page">7.5 Performances on a work page</h3>
+<p>You don't need to add performances to the work file. Every work page automatically lists all
+dates from <code>calendar.yml</code> that mention the work (see <a href="#9-calendar-dates">Calendar dates</a>),
+split into upcoming and past.</p>
+<h3 id="76-rename-or-remove-a-work">7.6 Rename or remove a work</h3>
+<ul>
+<li><strong>Remove:</strong> delete the file. Also remove its name from <code>works:</code> entries in <code>calendar.yml</code>
+(otherwise the event shows the plain file name instead of a link).</li>
+<li><strong>Rename the file:</strong> the web address changes. Update <code>works:</code> entries in <code>calendar.yml</code>
+to the new name.</li>
+<li><strong>Change only the displayed title:</strong> edit <code>title:</code>. The address stays the same.</li>
+</ul>
+<hr>
+<h2 id="8-videos-and-audio">8. Videos and audio</h2>
+<p>Add <strong>one</strong> <code>video:</code> and/or <strong>one</strong> <code>audio:</code> line to a work. The site recognises the type from
+the link.</p>
+<h3 id="81-video-examples">8.1 Video examples</h3>
+<p>Use <strong>one</strong> of these per work.</p>
+<p><strong>YouTube</strong> (both link forms work):</p>
+<pre><code class="language-yaml">video: https://www.youtube.com/watch?v=AbCdEfGhIjK
+</code></pre>
+<pre><code class="language-yaml">video: https://youtu.be/AbCdEfGhIjK
+</code></pre>
+<p><strong>Vimeo:</strong></p>
+<pre><code class="language-yaml">video: https://vimeo.com/76979871
+</code></pre>
+<p><strong>A short video file in <code>media/</code></strong> (played directly on the site):</p>
+<pre><code class="language-yaml">video: night-machine-excerpt.mp4
+</code></pre>
+<p><strong>A different video per language:</strong></p>
+<pre><code class="language-yaml">video:
+  en: https://vimeo.com/111111111
+  de: https://vimeo.com/222222222
+</code></pre>
+<p>Use the <strong>normal page address</strong> you see in the browser's address bar on YouTube or Vimeo.</p>
+<ul>
+<li><strong>Supported:</strong> <code>youtube.com/watch?v=…</code>, <code>youtu.be/…</code>, <code>vimeo.com/&lt;number&gt;</code>.</li>
+<li><strong>Not supported:</strong> YouTube &quot;Shorts&quot; links and <code>youtube.com/embed/…</code> links. Open the video
+on YouTube and use its normal <code>watch?v=</code> address instead.</li>
+<li><strong>Private or unlisted Vimeo videos</strong> whose address contains a second code
+(<code>vimeo.com/123456/abcdef</code>) are not supported. Set the video's privacy on Vimeo to <strong>Public</strong>.</li>
+</ul>
+<h3 id="82-audio-examples">8.2 Audio examples</h3>
+<p>Use <strong>one</strong> of these per work.</p>
+<p><strong>SoundCloud track:</strong></p>
+<pre><code class="language-yaml">audio: https://soundcloud.com/artist-name/track-name
+</code></pre>
+<p><strong>An audio file in <code>media/</code>:</strong></p>
+<pre><code class="language-yaml">audio: night-machine-excerpt.mp3
+</code></pre>
+<h3 id="83-privacy-click-to-load-gdpr">8.3 Privacy: click to load (GDPR)</h3>
+<p>YouTube, Vimeo and SoundCloud players are <strong>not loaded until the visitor clicks</strong> the play
+button. Until then, the visitor only sees a placeholder with the work's image, a short privacy
+notice and a &quot;Watch on …&quot; link. This means no data goes to those companies without consent.
+It happens automatically; you don't need to do anything.</p>
+<p>Video and audio <strong>files</strong> from <code>media/</code> play directly from the site and don't need this.</p>
+<h3 id="84-size-limits-for-files">8.4 Size limits for files</h3>
+<p>Put only <strong>short excerpts</strong> in <code>media/</code> (roughly 30–90 seconds of video, 720p, about 10–30 MB).
+Full-length videos belong on Vimeo or YouTube, long recordings on SoundCloud. See
+<a href="#14-images-and-media-files">Images and media files</a>.</p>
+<hr>
+<h2 id="9-calendar-dates">9. Calendar dates</h2>
+<p>All dates live in <strong>one file</strong>: <code>calendar.yml</code>. Each event starts with <code>- date:</code>. The order
+in the file doesn't matter. The site sorts them and splits them into <strong>upcoming</strong> and
+<strong>past</strong> automatically, based on today's date in Berlin. The visitor's browser re-checks this
+every time a page is opened, so a concert moves to &quot;past&quot; the day after it took place, even if
+nobody has changed the site (see <a href="#154-automatic-date-sorting">Automatic date sorting</a>).</p>
+<h3 id="91-add-an-event">9.1 Add an event</h3>
+<p>Add a block like this anywhere in <code>calendar.yml</code>:</p>
+<pre><code class="language-yaml">- date: 2027-03-14
+  time: &quot;20:00&quot;
+  works: [night-machine]
+  performers: Ensemble X
+  venue: Radialsystem
+  city: Berlin
+  country: { en: Germany, de: Deutschland }
+  link: https://example.com/tickets
+</code></pre>
+<p>Keep the <strong>two-space indentation</strong> for every line after <code>- date:</code>. Separate events with an
+empty line for readability.</p>
+<h3 id="92-all-event-settings">9.2 All event settings</h3>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Required</th>
+<th>Translatable</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>date</code></td>
+<td>yes</td>
+<td>no</td>
+<td>Format <strong>YYYY-MM-DD</strong>, e.g. <code>2027-03-14</code></td>
+</tr>
+<tr>
+<td><code>time</code></td>
+<td>no</td>
+<td>no</td>
+<td>In quotes: <code>&quot;20:00&quot;</code></td>
+</tr>
+<tr>
+<td><code>works</code></td>
+<td>yes</td>
+<td>yes (free text)</td>
+<td>List of <strong>work file names</strong> (without <code>.md</code>): these become links. Free text (e.g. <code>TBA</code>) is shown as written</td>
+</tr>
+<tr>
+<td><code>note</code></td>
+<td>no</td>
+<td>yes</td>
+<td>Small italic addition after the works, e.g. &quot;premiere&quot; or &quot;version for ensemble and tape&quot;</td>
+</tr>
+<tr>
+<td><code>performers</code></td>
+<td>no</td>
+<td>yes</td>
+<td>Ensemble, soloists, conductor…</td>
+</tr>
+<tr>
+<td><code>venue</code></td>
+<td>no</td>
+<td>yes</td>
+<td>Name of the venue (or &quot;Streaming&quot;, &quot;Radio broadcast&quot;…)</td>
+</tr>
+<tr>
+<td><code>city</code></td>
+<td>no</td>
+<td>yes</td>
+<td>City</td>
+</tr>
+<tr>
+<td><code>country</code></td>
+<td>no</td>
+<td>yes</td>
+<td>Country, usually translated: <code>{ en: Germany, de: Deutschland }</code></td>
+</tr>
+<tr>
+<td><code>link</code></td>
+<td>no</td>
+<td>no</td>
+<td>Web address for tickets or more info. Shown as &quot;Details ↗&quot;</td>
+</tr>
+</tbody>
+</table>
+<h3 id="93-more-examples">9.3 More examples</h3>
+<p><strong>Several works in one concert:</strong></p>
+<pre><code class="language-yaml">- date: 2027-05-02
+  works: [low-tide, small-weather]
+  performers: Example Quartet and Example Vocal Ensemble
+  venue: Example Hall
+  city: Leipzig
+  country: { en: Germany, de: Deutschland }
+</code></pre>
+<p><strong>Work not yet announced (free text, translated):</strong></p>
+<pre><code class="language-yaml">- date: 2027-06-04
+  works: [{ en: TBA, de: N. N. }]
+  venue: Example Theatre
+  city: Zurich
+  country: { en: Switzerland, de: Schweiz }
+</code></pre>
+<p><strong>Premiere with a note:</strong></p>
+<pre><code class="language-yaml">- date: 2027-09-18
+  time: &quot;19:30&quot;
+  works: [night-machine]
+  note: { en: premiere, de: Uraufführung }
+  performers: Example Ensemble
+  venue: Example Festival Hall
+  city: Cologne
+  country: { en: Germany, de: Deutschland }
+  link: https://example.com
+</code></pre>
+<p><strong>A work that has no page on the site:</strong> just write its name as free text:
+<code>works: [Early Piece for Piano]</code>.</p>
+<h3 id="94-where-events-appear">9.4 Where events appear</h3>
+<ul>
+<li><strong>Calendar</strong> page: all events, upcoming and past.</li>
+<li><strong>Info page</strong> (home): the next three upcoming events.</li>
+<li><strong>Each work page:</strong> all events that list that work.</li>
+</ul>
+<hr>
+<h2 id="10-the-info-page-home-page">10. The info page (home page)</h2>
+<p>The info page is the start page of each language (<code>/en/</code>, <code>/de/</code>). It has four parts:</p>
+<ol>
+<li>a large <strong>photo</strong> at the top</li>
+<li>the <strong>text</strong>: intro, biography, awards… (<code>pages/info.md</code>)</li>
+<li>a <strong>portrait</strong> next to the text</li>
+<li>the next three <strong>upcoming dates</strong> (automatic, from <code>calendar.yml</code>)</li>
+</ol>
+<h3 id="101-text">10.1 Text</h3>
+<p>Edit <code>pages/info.md</code>. The <strong>first paragraph</strong> is shown a little larger as an introduction.
+Use <code>## Heading</code> for each section. Both languages go in one file:</p>
+<pre><code class="language-markdown">---
+layout: page.njk
+title: Info
+permalink: &quot;/{{ language.code }}/&quot;
+isHome: true
+showUpcoming: true
+---
+&lt;!-- lang: en --&gt;
+Florian Wessel is a composer based in Berlin.
+
+## Biography
+
+Born in …
+
+## Awards
+
+Composition Prize, 2023. …
+
+&lt;!-- lang: de --&gt;
+Florian Wessel ist Komponist und lebt in Berlin.
+
+## Biografie
+
+Geboren in …
+
+## Auszeichnungen
+
+Kompositionspreis, 2023. …
+</code></pre>
+<p>Leave the settings in the front matter (<code>layout</code>, <code>permalink</code>, <code>isHome</code>, <code>showUpcoming</code>)
+unchanged. Set <code>showUpcoming: false</code> to hide the upcoming dates.</p>
+<h3 id="102-photo-and-portrait">10.2 Photo and portrait</h3>
+<p>Both are set in <code>_data/home.yml</code>:</p>
+<pre><code class="language-yaml">portrait: portrait.jpg
+hero:
+  - src: title.jpg
+    alt:
+      en: Concert stage with two racks of suspended metal plates and a loudspeaker
+      de: Konzertbühne mit zwei Gestellen aufgehängter Metallplatten und einem Lautsprecher
+    caption:
+      en: &quot;Photo: Jane Doe&quot;
+      de: &quot;Foto: Jane Doe&quot;
+</code></pre>
+<ul>
+<li><code>src</code>: image file in <code>media/</code>.</li>
+<li><code>alt</code>: a short description of the image for blind visitors and search engines. <strong>Always
+fill it in.</strong></li>
+<li><code>caption</code>: optional small text below the photo (e.g. photo credit). Remove the lines if not
+needed.</li>
+<li><strong>Only the first</strong> photo in the <code>hero</code> list is shown at the moment. The list is prepared for
+a slideshow later.</li>
+<li>The photo is cropped to a wide format (16:9) on computers and 4:3 on phones. Keep the
+important part near the <strong>centre</strong>.</li>
+<li>The portrait is shown 240 px wide in portrait format (4:5).</li>
+<li>To remove the portrait, delete the <code>portrait:</code> line. To remove the photo, delete the
+<code>hero:</code> block.</li>
+</ul>
+<h3 id="103-adding-more-sections-awards-publisher-press-photos">10.3 Adding more sections (awards, publisher, press photos…)</h3>
+<p>The info page can have any number of sections. Each <code>## Heading</code> starts a new one, shown as a
+small uppercase title. Add them inside <strong>both</strong> language sections of <code>pages/info.md</code>, in the
+order you want them to appear. Ready-to-copy examples:</p>
+<p><strong>Awards:</strong></p>
+<pre><code class="language-markdown">&lt;!-- lang: en --&gt;
+## Awards
+
+Composition Prize of the City of Example, 2025. Scholarship of the Example Foundation, 2023.
+
+&lt;!-- lang: de --&gt;
+## Auszeichnungen
+
+Kompositionspreis der Stadt Beispiel, 2025. Stipendium der Beispiel-Stiftung, 2023.
+</code></pre>
+<p><strong>Publisher</strong> (with a link to the publisher's catalogue):</p>
+<pre><code class="language-markdown">&lt;!-- lang: en --&gt;
+## Publisher
+
+Scores are published by [Example Edition](https://example.com/composer-page). For scores and
+rental material, please contact the publisher.
+
+&lt;!-- lang: de --&gt;
+## Verlag
+
+Die Noten erscheinen bei der [Beispiel-Edition](https://example.com/composer-page). Noten und
+Leihmaterial bitte über den Verlag anfragen.
+</code></pre>
+<p><strong>Press photos</strong> (download link): put the file in <code>media/downloads/</code> (skipped by the size check), e.g. a ZIP of high-resolution
+photos, and link to it with <code>/media/…</code>:</p>
+<pre><code class="language-markdown">&lt;!-- lang: en --&gt;
+[Download press photos](/media/downloads/florian-wessel-press-photos.zip) (ZIP, 12 MB). Photo: Jane Doe
+
+&lt;!-- lang: de --&gt;
+[Pressefotos herunterladen](/media/downloads/florian-wessel-press-photos.zip) (ZIP, 12 MB). Foto: Jane Doe
+</code></pre>
+<ul>
+<li>Keep download files <strong>well under 100 MB</strong> (see <a href="#143-limits">Limits</a>). For large photo
+collections, a link to a cloud folder (e.g. Dropbox, Nextcloud) is better than a file in the
+repository.</li>
+<li>Press photos are deliberately large, so they are an exception to the size guidelines in
+<a href="#14-images-and-media-files">Images and media files</a>. Like all photos, re-save them first so
+they contain no GPS location data.</li>
+<li>The same works for a PDF, for example a longer biography:
+<code>[Biography (PDF)](/media/florian-wessel-bio.pdf)</code>.</li>
+</ul>
+<p><strong>Other sections:</strong> use the same pattern for education, memberships, recordings and so on.
+Only the heading text and the content change.</p>
+<hr>
+<h2 id="11-imprint-and-privacy-policy">11. Imprint and privacy policy</h2>
+<p><code>pages/imprint.md</code> contains the <strong>Impressum</strong> (imprint), required by German law. It must state
+the full name, a postal address and contact details. It's linked in the footer of every page.</p>
+<p>Use the same language sections as everywhere else:</p>
+<pre><code class="language-markdown">---
+layout: page.njk
+title:
+  en: Imprint
+  de: Impressum
+permalink: &quot;/{{ language.code }}/imprint/&quot;
+---
+&lt;!-- lang: en --&gt;
+Florian Wessel\
+Example Street 1\
+10115 Berlin, Germany
+
+&lt;!-- lang: de --&gt;
+Florian Wessel\
+Beispielstraße 1\
+10115 Berlin
+</code></pre>
+<p>A <strong>backslash <code>\</code> at the end of a line</strong> keeps the line break (otherwise Markdown joins the
+lines into one).</p>
+<p>A <strong>privacy policy</strong> (Datenschutzerklärung) is also required. It should mention the hosting on
+GitHub Pages (GitHub stores visitors' IP addresses in its logs) and the click-to-load
+YouTube/Vimeo/SoundCloud players. It can be added as a section in the imprint, or as its own
+page (ask the developer to add a new page).</p>
+<hr>
+<h2 id="12-contact-details-and-social-links">12. Contact details and social links</h2>
+<p>Edit <code>_data/site.json</code>:</p>
+<pre><code class="language-json">{
+  &quot;name&quot;: &quot;Florian Wessel&quot;,
+  &quot;email&quot;: &quot;mail@example.com&quot;,
+  &quot;instagram&quot;: &quot;https://www.instagram.com/your-account&quot;,
+  &quot;facebook&quot;: &quot;&quot;,
+  &quot;youtube&quot;: &quot;https://www.youtube.com/@your-channel&quot;,
+  &quot;vimeo&quot;: &quot;&quot;,
+  &quot;soundcloud&quot;: &quot;https://soundcloud.com/your-account&quot;
+}
+</code></pre>
+<ul>
+<li>Links appear in the footer. <strong>Empty quotes <code>&quot;&quot;</code> hide</strong> a link.</li>
+<li>Keep the quotes and commas exactly as shown (this file uses JSON format; every line except
+the last ends with a comma).</li>
+<li><code>name</code> appears in the header, the browser tab and the footer.</li>
+</ul>
+<hr>
+<h2 id="13-interface-texts-menus-labels-buttons">13. Interface texts (menus, labels, buttons)</h2>
+<p>All fixed texts of the site (menu items, &quot;Upcoming&quot;, &quot;Details&quot;, the video privacy notice, the
+site description for search engines…) are in <code>_data/i18n.yml</code>, once per language:</p>
+<pre><code class="language-yaml">strings:
+  en:
+    works: Works
+    upcoming: Upcoming
+    siteDescription: Florian Wessel is a composer based in Berlin. …
+  de:
+    works: Werke
+    upcoming: Demnächst
+    siteDescription: Florian Wessel ist Komponist und lebt in Berlin. …
+</code></pre>
+<ul>
+<li>Change only the text <strong>after</strong> the colon. The names before the colon are used by the site.</li>
+<li>Texts in quotes with <code>{provider}</code> or <code>{policy}</code> contain placeholders. Keep them; the site
+fills them in (e.g. &quot;YouTube&quot;).</li>
+<li><code>siteDescription</code> is the short description shown by Google and other search engines.</li>
+</ul>
+<p>The page titles of the Works, Complete list and Calendar pages are in
+<code>pages/works.njk</code>, <code>pages/works-list.njk</code> and <code>pages/calendar.njk</code>:</p>
+<pre><code class="language-yaml">title:
+  en: Works
+  de: Werke
+</code></pre>
+<hr>
+<h2 id="14-images-and-media-files">14. Images and media files</h2>
+<p>All images, audio files and short videos go into the <code>media/</code> folder. In the text files, you
+refer to them by file name only: <code>image: night-machine.jpg</code> (not <code>media/night-machine.jpg</code>).</p>
+<h3 id="adding-new-photos-npm-run-images">Adding new photos: <code>npm run images</code></h3>
+<p>Photos straight from a phone or camera are too big for the web and usually contain hidden
+location data. One command prepares them for you:</p>
+<ol>
+<li>
+<p>Copy the original photos into the <strong><code>import/</code></strong> folder of the project. This folder is
+private: it is never published or committed.</p>
+</li>
+<li>
+<p>In a terminal in the project folder, run:</p>
+<pre><code>npm run images
+</code></pre>
+<p>(Windows PowerShell: <code>npm.cmd run images</code>)</p>
+</li>
+<li>
+<p>The command writes web-ready copies into <code>media/</code> and prints the new file names, e.g.:</p>
+<pre><code>import/Foto Konzert 2025.jpg (5197×3712, 5.0 MB) → media/foto-konzert-2025.jpg (1600×1143, 312 KB)
+</code></pre>
+</li>
+<li>
+<p>Use the <strong>new file name</strong> in your content (<code>image:</code>, <code>gallery:</code>, <code>_data/home.yml</code>).</p>
+</li>
+<li>
+<p>Preview, then commit and push as usual.</p>
+</li>
+</ol>
+<p>What the command does:</p>
+<ul>
+<li>shrinks the image to at most <strong>1600 px</strong> on its longest side (smaller images stay as they
+are),</li>
+<li>compresses photos to JPEG of <strong>at most ~400 KB</strong> (PNG graphics stay PNG; a PNG that would be
+too large, such as a photo or scan saved as PNG, is saved as JPEG instead),</li>
+<li>turns the image upright if the camera stored it sideways,</li>
+<li>removes <strong>all hidden data</strong>: GPS location, camera model, date taken,</li>
+<li>makes the file name web-safe: lowercase, umlauts written out (<code>ä</code> → <code>ae</code>), spaces become
+hyphens.</li>
+</ul>
+<p>Existing files in <code>media/</code> are not overwritten. Add <code>--force</code> to replace them:
+<code>npm run images -- --force</code>. You can rename the new file afterwards, e.g. to start with the
+work's file name.</p>
+<p><strong>iPhone photos (HEIC)</strong> can't be converted by the command. Export them as JPEG first (on the
+iPhone: share via Mail or AirDrop, or set <strong>Settings → Camera → Formats → Most Compatible</strong>).</p>
+<h3 id="automatic-check-before-publishing">Automatic check before publishing</h3>
+<p>Every time the site is built (on every push to GitHub, and when you start the preview), all
+images in <code>media/</code> are checked. The check fails if an image:</p>
+<ul>
+<li>is larger than <strong>600 KB</strong>,</li>
+<li>is wider or taller than <strong>2400 px</strong>,</li>
+<li>contains <strong>GPS location data</strong>, or</li>
+<li>is a <strong>HEIC</strong> file.</li>
+</ul>
+<p><strong>On GitHub</strong>, a failed check stops the publication: the <strong>Actions</strong> run shows a red cross and
+the live site stays on the previous version. GitHub also e-mails a notification. Open the
+failed run → <strong>build</strong> to see which file is affected and what to do:</p>
+<pre><code>✖ Media check failed: 1 file(s) in media/ are not web-ready.
+
+  media/big-photo.jpg  4.9 MB (max 600 KB) · 4032×3024 px (max 2400) · contains GPS location
+
+To fix:
+  1. Move the original file(s) from media/ into import/
+  2. Run:  npm run images      (Windows PowerShell: npm.cmd run images)
+  3. Use the new file name(s) it prints in your content, then commit and push again.
+</code></pre>
+<p><strong>In the local preview</strong>, the same message appears as a warning, and the preview still starts.</p>
+<p>Files that are deliberately large (for example a ZIP of high-resolution press photos) go into
+<strong><code>media/downloads/</code></strong>, which the check skips.</p>
+<h3 id="141-file-names">14.1 File names</h3>
+<ul>
+<li>Lowercase letters, numbers and hyphens: <code>night-machine-2.jpg</code>.</li>
+<li>No spaces, no umlauts or ß, no special characters.</li>
+<li>Start with the work's file name so images are easy to find.</li>
+<li>File names are case-sensitive on the website: <code>Photo.JPG</code> and <code>photo.jpg</code> are different
+files.</li>
+</ul>
+<h3 id="142-recommended-sizes">14.2 Recommended sizes</h3>
+<table>
+<thead>
+<tr>
+<th>Use</th>
+<th>Format</th>
+<th>Size</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Home page photo</td>
+<td>JPEG</td>
+<td>1600 px wide, under ~400 KB, subject near the centre</td>
+</tr>
+<tr>
+<td>Work main image and gallery</td>
+<td>JPEG (PNG only for graphics)</td>
+<td>1600 px wide, under ~400 KB</td>
+</tr>
+<tr>
+<td>Portrait</td>
+<td>JPEG</td>
+<td>about 800 × 1000 px (portrait format)</td>
+</tr>
+<tr>
+<td>Audio excerpt</td>
+<td>MP3</td>
+<td>a few MB</td>
+</tr>
+<tr>
+<td>Video excerpt</td>
+<td>MP4 (H.264), 720p</td>
+<td>30–90 seconds, about 10–30 MB</td>
+</tr>
+</tbody>
+</table>
+<p><code>npm run images</code> produces these sizes automatically (see
+<a href="#adding-new-photos-npm-run-images">Adding new photos</a>). If you prepare images some other way,
+for example to upload them directly on github.com, keep to these sizes yourself: large files
+make the site slow, stay in the repository history forever, and fail the
+<a href="#automatic-check-before-publishing">automatic check</a>.</p>
+<p><strong>Location data (privacy):</strong> phone photos usually contain the <strong>GPS position</strong> where they were
+taken, hidden inside the file. <code>npm run images</code> removes it. If you upload photos any other
+way, remove it <strong>before</strong> uploading, because everything in the repository is public and stays
+in its history forever:</p>
+<ul>
+<li>Windows: right-click the file → <strong>Properties</strong> → <strong>Details</strong> → <strong>Remove Properties and
+Personal Information</strong> → &quot;Create a copy with all possible properties removed&quot;.</li>
+<li>iPhone: when sharing, tap <strong>Options</strong> and switch off <strong>Location</strong>.</li>
+<li>Mac: in Preview, <strong>Tools → Show Inspector → GPS tab → Remove Location Info</strong>.</li>
+</ul>
+<h3 id="143-limits">14.3 Limits</h3>
+<ul>
+<li>Each file must be <strong>under 100 MB</strong> (a hard limit of GitHub).</li>
+<li>The whole site should stay <strong>under 1 GB</strong>.</li>
+<li>Avoid replacing large files often: every version stays in the history.</li>
+</ul>
+<h3 id="144-accessibility">14.4 Accessibility</h3>
+<p>Images of works get their description automatically from the work's title. For the home page
+photo, always write a meaningful <code>alt</code> text in <code>_data/home.yml</code>.</p>
+<hr>
+<h2 id="15-publishing-and-checking-your-changes">15. Publishing and checking your changes</h2>
+<h3 id="151-before-publishing">15.1 Before publishing</h3>
+<ul>
+<li>Check the change in the local preview (<code>npm start</code> → http://localhost:8080/), in <strong>both
+languages</strong> (use the EN · DE switch).</li>
+<li>Look at the terminal for <strong>warnings</strong> (<code>[i18n] …</code>) or errors.</li>
+</ul>
+<h3 id="152-publishing">15.2 Publishing</h3>
+<p>Save the change to GitHub (commit and push, or &quot;Commit changes&quot; on github.com). GitHub then
+builds and publishes the site automatically.</p>
+<h3 id="153-checking-that-it-worked">15.3 Checking that it worked</h3>
+<ol>
+<li>On GitHub, open the repository → <strong>Actions</strong>. The latest run shows a <strong>green tick</strong> when
+the site was published, or a <strong>red cross</strong> if something went wrong.</li>
+<li>Open the website and reload. If you still see the old version, force a reload with
+<strong>Ctrl+F5</strong> (Mac: Cmd+Shift+R).</li>
+</ol>
+<h3 id="154-automatic-date-sorting">15.4 Automatic date sorting</h3>
+<p>You never need to move events from &quot;upcoming&quot; to &quot;past&quot; yourself:</p>
+<ul>
+<li><strong>In the browser:</strong> every time someone opens a page, the site compares each event with
+today's date and sorts it into &quot;upcoming&quot; or &quot;past&quot;. This always works, even if the site
+hasn't been changed for months.</li>
+<li><strong>Nightly rebuild (backup):</strong> GitHub also rebuilds the site every night, so the sorting is
+correct even for the rare visitor whose browser has JavaScript turned off.</li>
+</ul>
+<p>GitHub pauses scheduled nightly rebuilds after <strong>60 days without any change</strong> to the
+repository, and sends an e-mail warning first. That's harmless, because the browser still
+sorts the dates correctly. To switch the nightly rebuild back on, make any change, or open
+<strong>Actions</strong> → <strong>Deploy to GitHub Pages</strong> and click <strong>Enable workflow</strong> / <strong>Run workflow</strong>.</p>
+<p><strong>To test</strong> how the dates will look on another day, add <code>?today=YYYY-MM-DD</code> to a page address,
+e.g. <code>florianwessel.eu/en/calendar/?today=2027-06-01</code>.</p>
+<hr>
+<h2 id="16-troubleshooting">16. Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Likely cause and fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Red cross in <strong>Actions</strong> with &quot;Media check failed&quot;</td>
+<td>An image in <code>media/</code> is too large, contains GPS data or is HEIC. Follow the steps printed in the log (see <a href="#automatic-check-before-publishing">Automatic check before publishing</a>)</td>
+</tr>
+<tr>
+<td>Red cross in <strong>Actions</strong>, site not updated</td>
+<td>Usually a typo in a front matter or <code>.yml</code> file. Open the failed run → <strong>build</strong> to see the file and line. Check indentation, colons and quotes (see <a href="#5-front-matter-the-settings-at-the-top-of-a-file">Front matter</a>)</td>
+</tr>
+<tr>
+<td>Text with a colon breaks the build</td>
+<td>Put the value in quotes: <code>title: &quot;Part 1: Night&quot;</code></td>
+</tr>
+<tr>
+<td>German page shows English text</td>
+<td>The German translation is missing. Look for an <code>[i18n]</code> warning naming the file (see <a href="#63-missing-translations">Missing translations</a>)</td>
+</tr>
+<tr>
+<td>Image doesn't appear</td>
+<td>File name doesn't match exactly (check upper/lower case and the extension <code>.jpg</code> vs <code>.jpeg</code>), or the file isn't in <code>media/</code></td>
+</tr>
+<tr>
+<td>Work doesn't appear on the Works page</td>
+<td>It needs <code>featured: true</code>. It's always in the Complete list</td>
+</tr>
+<tr>
+<td>Event shows a plain name instead of a link</td>
+<td>The entry in <code>works:</code> doesn't match a work's file name exactly (without <code>.md</code>)</td>
+</tr>
+<tr>
+<td>Event is listed as past/upcoming incorrectly</td>
+<td>Check the date format <code>YYYY-MM-DD</code>. Make sure the visitor's computer clock is correct (the browser uses it)</td>
+</tr>
+<tr>
+<td>Video shows no player</td>
+<td>Use a supported link (see <a href="#81-video-examples">Video examples</a>)</td>
+</tr>
+<tr>
+<td>Old version still visible</td>
+<td>Wait two minutes after the green tick, then Ctrl+F5</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="17-templates-to-copy">17. Templates to copy</h2>
+<h3 id="171-work">17.1 Work</h3>
+<pre><code class="language-markdown">---
+title: Title of the Work
+year: 2027
+duration: 15'
+featured: true
+image: title-of-the-work.jpg
+gallery: [title-of-the-work-1.jpg, title-of-the-work-2.jpg]
+video: https://vimeo.com/123456789
+# audio: https://soundcloud.com/artist/track
+instrumentation:
+  en: for string quartet and electronics
+  de: für Streichquartett und Elektronik
+credit:
+  en: Commissioned by …
+  de: Auftragswerk von …
+---
+&lt;!-- lang: en --&gt;
+English description. First paragraph…
+
+Second paragraph…
+
+&lt;!-- lang: de --&gt;
+Deutsche Beschreibung. Erster Absatz…
+
+Zweiter Absatz…
+</code></pre>
+<h3 id="172-minimal-work-complete-list-only">17.2 Minimal work (complete list only)</h3>
+<pre><code class="language-markdown">---
+title: Early Piece
+year: 2015
+duration: 8'
+instrumentation:
+  en: for piano
+  de: für Klavier
+---
+</code></pre>
+<h3 id="173-calendar-event">17.3 Calendar event</h3>
+<pre><code class="language-yaml">- date: 2027-03-14
+  time: &quot;20:00&quot;
+  works: [title-of-the-work]
+  note: { en: premiere, de: Uraufführung }
+  performers: Ensemble X
+  venue: Example Hall
+  city: Berlin
+  country: { en: Germany, de: Deutschland }
+  link: https://example.com
+</code></pre>
+<h3 id="174-home-page-photo">17.4 Home page photo</h3>
+<pre><code class="language-yaml">hero:
+  - src: new-photo.jpg
+    alt:
+      en: Short description of the photo
+      de: Kurze Beschreibung des Fotos
+</code></pre>
+
+</main>
+</body>
+</html>

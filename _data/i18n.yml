@@ -25,7 +25,7 @@ strings:
     gallery: Gallery
     image: image
     portraitAlt: Portrait of
-    siteDescription: Florian Wessel is a composer based in Berlin. Works, calendar and biography.
+    siteDescription: Florian Wessel composes instrumental music, electroacoustic music and works with live electronics. Works, dates and biography.
     language: Language
     navMain: Main
     navFooter: Footer
@@ -58,7 +58,7 @@ strings:
     gallery: Galerie
     image: Bild
     portraitAlt: Porträt von
-    siteDescription: Florian Wessel ist Komponist und lebt in Berlin. Werke, Kalender und Biografie (Platzhalter).
+    siteDescription: Florian Wessel komponiert Instrumentalmusik, elektroakustische Musik und Werke mit Live-Elektronik. Werke, Termine und Biografie.
     language: Sprache
     navMain: Hauptnavigation
     navFooter: Fußnavigation

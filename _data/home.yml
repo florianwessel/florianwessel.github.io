@@ -1,5 +1,5 @@
 # Home page images. `alt` and `caption` may be a plain string or {en: ..., de: ...}.
-portrait: portrait.svg
+portrait: florian-wessel-portrait.jpg
 hero:
   - src: title.jpg
     alt:

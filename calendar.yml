@@ -1,86 +1,13 @@
 # Text fields (note, venue, performers, city, country, works entries) may be a plain string
-# or {en: ..., de: ...}.
-- date: 2025-03-08
-  time: "19:30"
-  works: [low-tide]
-  performers: Example Quartet
-  venue: Example Chamber Hall
-  city: Hamburg
-  country: { en: Germany, de: Deutschland }
-
-- date: 2025-06-21
-  works: [small-weather]
-  note: { en: Open-air version, de: Open-Air-Version }
-  performers: Example Vocal Ensemble
-  venue: Example Park Stage
-  city: Berlin
-  country: { en: Germany, de: Deutschland }
-  link: https://example.com
-
-- date: 2025-10-11
-  time: "20:00"
-  works: [field-notes]
-  performers: Example Clarinettist
-  venue: Example Studio
-  city: Vienna
-  country: { en: Austria, de: Österreich }
-
-- date: 2026-04-18
-  time: "19:00"
-  works: [night-machine]
+# or {en: ..., de: ...}. See the user guide, chapter 9.
+- date: 2020-09-27
+  works: [absinthe]
   note: { en: premiere, de: Uraufführung }
-  performers: Example Ensemble
-  venue: Example Festival Hall
-  city: Cologne
-  country: { en: Germany, de: Deutschland }
-  link: https://example.com
-
-- date: 2026-09-05
-  works: [low-tide, small-weather]
-  performers: Example Quartet and Example Vocal Ensemble
-  venue: Example Church
-  city: Leipzig
-  country: { en: Germany, de: Deutschland }
-
-- date: 2026-11-30
-  time: "20:00"
-  works: [glass-hours]
-  performers: Example Pianist
-  venue: Example Concert Room
+  performers:
+    en: Zafraan Ensemble, Miguel Pérez Iñesta (conductor)
+    de: Zafraan Ensemble, Miguel Pérez Iñesta (Leitung)
+  venue:
+    en: Radialsystem V, concert series “UA Berlin”
+    de: Radialsystem V, Konzertreihe „UA Berlin“
   city: Berlin
   country: { en: Germany, de: Deutschland }
-  link: https://example.com
-
-- date: 2026-12-12
-  time: "20:00"
-  works: [night-machine]
-  note: { en: version for ensemble and tape, de: Version für Ensemble und Zuspielband }
-  performers: Ensemble Example
-  venue: Example Hall
-  city: Berlin
-  country: { en: Germany, de: Deutschland }
-  link: https://example.com
-
-- date: 2027-02-20
-  works: [{ en: TBA, de: offen }]
-  performers: { en: To be announced, de: Wird bekannt gegeben }
-  venue: Example Theatre
-  city: Zurich
-  country: { en: Switzerland, de: Schweiz }
-
-- date: 2027-04-03
-  time: "18:00"
-  works: [glass-hours]
-  performers: Example Pianist
-  venue: Example Museum Auditorium
-  city: Amsterdam
-  country: { en: Netherlands, de: Niederlande }
-  link: https://example.com
-
-- date: 2027-06-12
-  time: "21:00"
-  works: [night-machine]
-  performers: Example Ensemble
-  venue: Example Summer Festival
-  city: Lisbon
-  country: { en: Portugal, de: Portugal }

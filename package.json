@@ -4,13 +4,15 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "start": "eleventy --serve",
-    "build": "eleventy",
+    "start": "node scripts/check-media.mjs --warn && eleventy --serve",
+    "build": "node scripts/check-media.mjs && eleventy",
+    "images": "node scripts/prepare-images.mjs",
     "docs": "node scripts/build-docs.mjs"
   },
   "devDependencies": {
     "@11ty/eleventy": "^3.0.0",
     "@fontsource-variable/instrument-sans": "^5.3.0",
-    "js-yaml": "^4.1.0"
+    "js-yaml": "^4.1.0",
+    "sharp": "^0.35.6"
   }
 }

@@ -1,4 +1,4 @@
-// Builds docs/private/user-guide.html and .pdf from docs/private/user-guide.md (git-ignored).
+// Builds docs/user-guide.html and docs/user-guide.pdf from docs/user-guide.md.
 // Usage: npm run docs
 // PDF needs Microsoft Edge or Google Chrome (set BROWSER_PATH to override the location).
 import fs from "node:fs";
@@ -8,12 +8,12 @@ import { pathToFileURL } from "node:url";
 import MarkdownIt from "markdown-it";
 
 const root = path.resolve(import.meta.dirname, "..");
-const src = path.join(root, "docs", "private", "user-guide.md");
-const htmlOut = path.join(root, "docs", "private", "user-guide.html");
-const pdfOut = path.join(root, "docs", "private", "user-guide.pdf");
+const src = path.join(root, "docs", "user-guide.md");
+const htmlOut = path.join(root, "docs", "user-guide.html");
+const pdfOut = path.join(root, "docs", "user-guide.pdf");
 
 if (!fs.existsSync(src)) {
-  console.log("No docs/private/user-guide.md found (the user guide is not part of the public repo). Nothing to build.");
+  console.log("No docs/user-guide.md found. Nothing to build.");
   process.exit(0);
 }
 
@@ -100,7 +100,7 @@ const browser = candidates.find((p) => fs.existsSync(p));
 if (!browser) {
   console.warn("No Edge/Chrome found: skipped PDF. Set BROWSER_PATH to build it.");
 } else {
-  const printHtml = path.join(root, "docs", "private", ".user-guide.print.html");
+  const printHtml = path.join(root, "docs", ".user-guide.print.html");
   fs.writeFileSync(printHtml, html.replace('<html lang="en">', '<html lang="en" class="print">'));
   try {
     execFileSync(browser, [

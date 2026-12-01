@@ -1,28 +1,25 @@
 # Portfolio website: project brief
 
-Handoff from a planning conversation. This file holds the decisions made so far and the next steps.
+Decisions, structure and conventions for this site. Keep it current when anything here changes.
 
 ## Goal
 
-Build a modern personal portfolio site (composer/artist style) for a static host. Use the **structure** of a reference site, but give it a fresh, modern design of our own.
+Build a modern personal portfolio site (composer/artist style) for a static host.
 
-- **Reference site:** https://www.simonsteenandersen.com/
-- The user finds its visual design dated ("ugly") but wants its general structure.
-- **Use the reference as inspiration only.** Copy its layout and information architecture, not its branding, text or assets. The new site gets its own name/branding (still to be decided; use a placeholder until then).
+## Site structure
 
-## Reference site structure (inspected 2026-11-30 in Chrome)
+Every page exists once per language under `/en/…` and `/de/…`. Templates live in `_templates/`; visual details are in `docs/design-system.md`.
 
-- **Header:** name + 3 nav items: **Works**, **Calendar**, **Info**
-- **Info/home page:** short intro (who/what/where), link to a longer bio + press photos, awards (prose paragraph), education & teaching (prose), publisher note
-- **Footer:** nav repeated + social/contact links (Facebook, Instagram, Twitter/X, email)
-- **Works overview** (`/projects`): grid of square image tiles (4 columns on desktop), the title overlaid in caps on each image, ~27 featured works newest first. Last tile links to a **"Complete list of works"** page: a plain chronological text list (bold title – instrumentation (duration) (year)) covering all works, including ones without their own page, plus a link to the publisher's catalogue.
-- **Work detail** (`/projects/<slug>`): two columns.
-  - Left: title, then a small meta block (instrumentation/subtitle, "Duration ca. N min.", year), then description (several paragraphs), a credit line in italics (e.g. "Commissioned by …"), then one embedded YouTube/Vimeo video.
-  - Right: a photo gallery (2-column grid, ~6–12 images, some with photo credits).
-  - Below: a **performance list for this work**, pulled from the same event data as the calendar (newest first, paginated). So the calendar is the single source and work pages filter it.
-- **Calendar** (`/agenda`): a table with **Upcoming / Past** tabs and filters by **Work, City, Country**. Row columns: date · time (optional) · work(s) (one or more, sometimes "TBA", sometimes a note such as "Version for sampler and ensemble") · performers · venue (can be "TBA", "Streaming", a broadcast) · city · country.
-- Robots.txt blocks WebFetch; use a real browser if anything else needs checking. Don't mass-crawl.
-- Platform/CMS of the reference: unknown.
+- **Root `/`:** tiny page that forwards to the visitor's language (stored choice, then browser language, otherwise English); plain language links as fallback. Bilingual `404.html`.
+- **Header:** site name (the largest text on every page), nav **Works · Calendar · Info**, subtle **EN · DE** switcher (links to the same page in the other language).
+- **Info / home** (`/en/`, `/de/`, source `pages/info.md`): hero photo at container width (16:9 on desktop, from `_data/home.yml`, first entry of a list prepared for a later carousel) → page title → intro paragraph (larger) and `##` sections (currently Biography, Lessons) with the portrait beside them, top-aligned with the intro → the next three upcoming events and a link to the calendar.
+- **Works** (`/xx/works/`): grid of works with `featured: true` (4:3 image, title, "year · instrumentation" below), newest first; link to the complete list.
+- **Complete list of works** (`/xx/works/list/`): all works, chronological: title (linked) – instrumentation (duration) (year).
+- **Work detail** (`/xx/works/<slug>/`, source `works/<slug>.md`): 16:9 hero image → title → meta sidebar (year, instrumentation, duration) beside the description (Markdown, quotations/poems as blockquotes) → credit line in italics (premiere) → video/audio (click-to-load YouTube/Vimeo/SoundCloud, or local file) → gallery → **performances** of this work (upcoming/past), filtered from `calendar.yml`, the single source of events.
+- **Calendar** (`/xx/calendar/`): Upcoming and Past lists from `calendar.yml`; each row: date (+ time) · work(s) with optional note and performers · venue, city, country · optional "Details ↗" link. The split is done at build time and re-checked in the browser.
+- **Imprint** (`/xx/imprint/`, source `pages/imprint.md`).
+- **Footer:** nav repeated, social links (only non-empty ones from `_data/site.json`), e-mail, EN · DE switcher, imprint link, copyright.
+- **Not built yet:** see `docs/roadmap.md` (possible features and non-blocking open content points). Check it before proposing new features, and remove items from it when they are done.
 
 ## Decisions made
 
@@ -36,6 +33,7 @@ Build a modern personal portfolio site (composer/artist style) for a static host
    - Full-length videos: Vimeo or YouTube embeds. Long audio: SoundCloud/Bandcamp embeds (or object storage later).
    - Each work's `video`/`audio` field accepts **either a local file or an external URL**; the template picks the right player (HTML5 `<video>`/`<audio>` vs. Vimeo/YouTube/SoundCloud embed).
    - Nice-to-have: a small script (ffmpeg) that compresses videos to web settings before committing.
+   - Images: originals go in git-ignored `import/`; `npm run images` (sharp) writes web-ready copies to `media/` (max 1600 px, JPEG ≤ ~400 KB, all metadata incl. GPS stripped, web-safe names). `npm run build` runs `scripts/check-media.mjs` first and fails on images > 600 KB, > 2400 px, with GPS data, or HEIC (`media/downloads/` excluded) — so a bad upload never deploys.
 
 6. **Languages (decided 2026-12-01):** English + German, extensible. Every page lives under a language prefix (`/en/…`, `/de/…`); the bare root `/` detects the language (stored choice, then browser language) and forwards, falling back to **English**. A subtle "EN · DE" switcher sits in **header and footer** and links to the same page in the other language. Content is **single-source**: one file per work (`works/<slug>.md`) and per page (`pages/*`), and Eleventy pagination over the language list generates one page per language. Any front-matter field is either a plain value (same in all languages) or `{en: …, de: …}`; long text uses `<!-- lang: xx -->` sections in the body. Missing translations fall back to English with a build warning. UI strings and the language list are in `_data/i18n.yml`; shared data (`calendar.yml`, `_data/home.yml`) accepts `{en: …, de: …}` for text fields. No i18n plugin: small filters in `eleventy.config.js`. See README, "Languages".
 
@@ -47,9 +45,18 @@ Build a modern personal portfolio site (composer/artist style) for a static host
 - Deployments time out after 10 minutes
 - Binary files stay in git history forever, so avoid replacing large media often
 
-## User guide (keep up to date)
+## Documentation (keep up to date)
 
-`docs/private/user-guide.md` (**git-ignored, kept out of the public repo for now**) is the editor-facing guide to adding and changing content (works, calendar, info page, media, video/audio embeds, translations), with examples of every feature. **Whenever a change affects content fields, file locations, editing workflow, supported embeds or translations, update `docs/private/user-guide.md` in the same change and run `npm run docs`** to regenerate `docs/private/user-guide.html` and `docs/private/user-guide.pdf` (needs Edge or Chrome). Verify that new examples actually build.
+Every change that affects how the site works or is edited must update the docs in the same change:
+
+- `README.md` (public, technical overview: commands, content model, languages, events, images, deploy)
+- `docs/design-system.md` (tokens and components)
+- `docs/roadmap.md` (ideas for later; remove items once built)
+- `docs/user-guide.md` (editor guide, details below)
+
+### User guide
+
+`docs/user-guide.md` is the editor-facing guide to adding and changing content (works, calendar, info page, media, video/audio embeds, translations), with examples of every feature. **Whenever a change affects content fields, file locations, editing workflow, supported embeds or translations, update `docs/user-guide.md` in the same change and run `npm run docs`** to regenerate `docs/user-guide.html` and `docs/user-guide.pdf` (needs Edge or Chrome). Commit all three together. Verify that new examples actually build.
 
 ## Private docs
 
@@ -126,16 +133,5 @@ The site splits events into **upcoming** and **past** automatically by date (at 
 
 ## User context
 
-- Electrical engineer (embedded systems background), comfortable with git and the command line
 - Wants things kept **simple**
 - Timezone: Europe/Berlin
-
-## Next steps
-
-1. Inspect the reference Works + Calendar pages (browser, or user screenshots) and finalize content fields
-2. Decide on a site name/branding (placeholder until then)
-3. Build the design system (tokens + components)
-4. Scaffold Eleventy: templates for Info, Works index, Work detail, Calendar
-5. Add sample content (2–3 placeholder works, a few events)
-6. Add the GitHub Actions deploy workflow for Pages
-7. Optional: video compression script, nightly rebuild, Sveltia CMS later
