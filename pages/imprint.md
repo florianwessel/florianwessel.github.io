@@ -1,4 +1,5 @@
 ---
+descKey: descImprint
 layout: page.njk
 title:
   en: Imprint

@@ -25,6 +25,11 @@ strings:
     gallery: Gallery
     image: image
     portraitAlt: Portrait of
+    role: Composer
+    descCalendar: Upcoming and past performances of works by composer Florian Wessel.
+    descWorks: "Selected works by composer Florian Wessel: instrumental and electroacoustic music and works with live electronics."
+    descWorksList: Complete list of works by composer Florian Wessel, with instrumentation, duration and year.
+    descImprint: Imprint and legal notice of the website of composer Florian Wessel.
     siteDescription: Florian Wessel composes instrumental music, electroacoustic music and works with live electronics. Works, dates and biography.
     language: Language
     navMain: Main
@@ -58,6 +63,11 @@ strings:
     gallery: Galerie
     image: Bild
     portraitAlt: Porträt von
+    role: Komponist
+    descCalendar: Kommende und vergangene Aufführungen von Werken des Komponisten Florian Wessel.
+    descWorks: "Ausgewählte Werke des Komponisten Florian Wessel: Instrumentalmusik, elektroakustische Musik und Werke mit Live-Elektronik."
+    descWorksList: Vollständiges Werkverzeichnis des Komponisten Florian Wessel mit Besetzung, Dauer und Jahr.
+    descImprint: Impressum der Website des Komponisten Florian Wessel.
     siteDescription: Florian Wessel komponiert Instrumentalmusik, elektroakustische Musik und Werke mit Live-Elektronik. Werke, Termine und Biografie.
     language: Sprache
     navMain: Hauptnavigation

@@ -43,7 +43,7 @@
 <body>
 <main>
 <h1 id="user-guide-editing-the-florian-wessel-website">User guide: editing the Florian Wessel website</h1>
-<p class="updated">Last updated: 1 December 2026</p>
+<p class="updated">Last updated: 2 December 2026</p>
 <p>This guide explains how to change and add content on <strong>florianwessel.eu</strong>: works, calendar
 dates, the info page, images, videos and translations. You don't need to know how to program.
 Every change is made by editing plain text files.</p>
@@ -69,6 +69,11 @@ so copy from here.</p>
 <li><a href="#13-interface-texts-menus-labels-buttons">Interface texts (menus, labels, buttons)</a></li>
 <li><a href="#14-images-and-media-files">Images and media files</a></li>
 <li><a href="#15-publishing-and-checking-your-changes">Publishing and checking your changes</a></li>
+</ol>
+<ul>
+<li><a href="#155-search-engines-google">15.5 Search engines (Google)</a></li>
+</ul>
+<ol start="16">
 <li><a href="#16-troubleshooting">Troubleshooting</a></li>
 <li><a href="#17-templates-to-copy">Templates to copy</a></li>
 </ol>
@@ -492,6 +497,12 @@ in the web address: <code>works/night-machine.md</code> becomes <code>florianwes
 <td>no</td>
 <td>yes</td>
 <td>One line in italics below the text, e.g. &quot;Commissioned by…&quot;</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>no</td>
+<td>yes</td>
+<td>The text shown in search results and link previews (about 150 characters). If missing, it is made from the title, instrumentation, year and the first sentence of the note (see <a href="#155-search-engines-google">Search engines</a>). Pages (info, imprint) can have the same optional <code>description</code></td>
 </tr>
 </tbody>
 </table>
@@ -1052,6 +1063,27 @@ sorts the dates correctly. To switch the nightly rebuild back on, make any chang
 <strong>Actions</strong> → <strong>Deploy to GitHub Pages</strong> and click <strong>Enable workflow</strong> / <strong>Run workflow</strong>.</p>
 <p><strong>To test</strong> how the dates will look on another day, add <code>?today=YYYY-MM-DD</code> to a page address,
 e.g. <code>florianwessel.eu/en/calendar/?today=2027-06-01</code>.</p>
+<h3 id="155-search-engines-google">15.5 Search engines (Google)</h3>
+<p><strong>What the site does automatically.</strong> You don't have to do anything for these:</p>
+<ul>
+<li>A <strong>sitemap</strong> (<code>florianwessel.eu/sitemap.xml</code>) lists every page in both languages, so search engines find them all.</li>
+<li>Every page gets a <strong>description</strong> for the search results and link previews. For a work it is made from the title, instrumentation, year and the first sentence of the text (poems and quotations are skipped). You can write your own with the <code>description</code> setting (see <a href="#72-all-work-settings">All work settings</a>).</li>
+<li>When a link to the site is shared (chat, social media), a <strong>preview</strong> with a picture appears: the work's main image, or the home page photo.</li>
+<li>The <strong>dates</strong> in the calendar are published in a form Google understands, so concerts can appear in search results.</li>
+<li>A small <strong>&quot;FW&quot; icon</strong> appears in the browser tab.</li>
+</ul>
+<p>To check a link preview, paste a page link (for example a work page) into a chat app such as WhatsApp or Signal and look at the preview. Previews are cached, so a changed image may show up later.</p>
+<p><strong>One-time setup: Google Search Console.</strong> This tells Google that the site is yours and shows how people find it. It is free.</p>
+<ol>
+<li>Go to <strong>search.google.com/search-console</strong> and sign in with a Google account.</li>
+<li>Click <strong>Add property</strong> → choose <strong>Domain</strong> → enter <code>florianwessel.eu</code> → <strong>Continue</strong>.</li>
+<li>Google shows a <strong>TXT record</strong> (a line of text starting with <code>google-site-verification=</code>). Copy it.</li>
+<li>Log in at <strong>Netim</strong> (the domain provider) and open the <strong>DNS zone</strong> of florianwessel.eu. Add a new record next to the existing ones: type <strong>TXT</strong>, name <strong>@</strong> (or leave it empty), value: the copied text. Save.</li>
+<li>Back in Search Console click <strong>Verify</strong>. If it doesn't work right away, wait a few minutes (sometimes hours) and try again.</li>
+<li>In the left menu open <strong>Sitemaps</strong>, enter <code>sitemap.xml</code> and click <strong>Submit</strong>.</li>
+</ol>
+<p>It can take <strong>days to a few weeks</strong> until the pages show up on Google. That is normal.</p>
+<p><strong>Optional: Bing.</strong> In <strong>Bing Webmaster Tools</strong> (bing.com/webmasters) you can import the site directly from Search Console with one click.</p>
 <hr>
 <h2 id="16-troubleshooting">16. Troubleshooting</h2>
 <table>

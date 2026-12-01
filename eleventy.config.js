@@ -75,6 +75,150 @@ function langSection(content, lang, where) {
   return str.slice(0, marks[0].index) + body;
 }
 
+// ---------- SEO helpers ----------
+const SITE = JSON.parse(fs.readFileSync("_data/site.json", "utf8"));
+const siteUrl = String(SITE.url || "").replace(/\/+$/, "");
+const absUrl = (p) => siteUrl + (p || "");
+const HOME = yaml.load(fs.readFileSync("_data/home.yml", "utf8")) || {};
+const localeOf = (lang) => I18N.languages.find((l) => l.code === lang)?.locale || "en-GB";
+
+const cutAtWord = (s, max) => {
+  if (s.length <= max) return s;
+  const cut = s.slice(0, max - 1);
+  return cut.replace(/\s+\S*$/, "").replace(/[\s,;:.\-–—]+$/, "") + "…";
+};
+
+// First sentence of a Markdown text, ignoring blockquotes, headings and comments.
+function firstSentence(md) {
+  const lines = String(md || "")
+    .replace(/<!--[\s\S]*?-->/g, "")
+    .split(/\r?\n/)
+    .filter((l) => !/^\s*>/.test(l) && !/^\s*#/.test(l));
+  const text = lines.join("\n").split(/\n\s*\n/).map((p) => p.trim()).find(Boolean) || "";
+  const plain = text
+    .replace(/!?\[([^\]]*)\]\([^)]*\)/g, "$1")
+    .replace(/<[^>]+>/g, "")
+    .replace(/[*_`]/g, "")
+    .replace(/\\s*$/gm, "")
+    .replace(/\s+/g, " ")
+    .trim();
+  const m = plain.match(/^(.+?[.!?…])(?=\s|$)/);
+  return m ? m[1] : plain;
+}
+
+// Raw Markdown body of a page (front matter removed), for the current language.
+function rawBody(ctx, lang) {
+  let raw = String(ctx.page?.rawInput ?? "");
+  raw = raw.replace(/^﻿?---\r?\n[\s\S]*?\r?\n---\r?\n?/, "");
+  return langSection(raw, lang, ctx.page?.inputPath);
+}
+
+function metaDescription(ctx) {
+  const lang = ctx.lang || I18N.default;
+  const where = ctx.page?.inputPath;
+  const explicit = localize(ctx.description, lang, where);
+  let out;
+  if (explicit) out = String(explicit);
+  else if ((ctx.tags || []).includes("works")) {
+    const title = localize(ctx.title, lang, where);
+    const instr = localize(ctx.instrumentation, lang, where);
+    let head = String(title);
+    if (instr) head += ", " + instr;
+    if (ctx.year) head += " (" + ctx.year + ")";
+    const s = firstSentence(rawBody(ctx, lang));
+    out = head + "." + (s ? " " + s : "");
+  } else if (ctx.descKey) out = tr(lang, ctx.descKey);
+  else out = tr(lang, "siteDescription");
+  return cutAtWord(out.replace(/\s+/g, " ").trim(), 155);
+}
+
+const ldJson = (obj) => JSON.stringify(obj).replace(/<\//g, "<\/");
+
+function berlinOffset(date, time) {
+  const d = new Date(`${date}T${time}:00Z`);
+  const part = new Intl.DateTimeFormat("en-US", { timeZone: "Europe/Berlin", timeZoneName: "longOffset" })
+    .formatToParts(d).find((p) => p.type === "timeZoneName")?.value || "GMT+01:00";
+  const m = part.match(/GMT([+-]\d{2}):?(\d{2})?/);
+  return m ? m[1] + ":" + (m[2] || "00") : "+01:00";
+}
+
+function ogImage(ctx) {
+  const ok = (f) => f && !/\.svg$/i.test(f);
+  const isWork = (ctx.tags || []).includes("works");
+  const lang = ctx.lang || I18N.default;
+  const hero = HOME.hero?.[0];
+  if (isWork && ok(ctx.image)) return { src: absUrl("/media/" + ctx.image), alt: String(localize(ctx.title, lang)) };
+  if (hero && ok(hero.src)) return { src: absUrl("/media/" + hero.src), alt: String(localize(hero.alt, lang) || "") };
+  return null;
+}
+
+function personLd(ctx) {
+  const lang = ctx.lang || I18N.default;
+  const o = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: SITE.name,
+    jobTitle: tr(lang, "role"),
+    url: absUrl("/" + lang + "/"),
+  };
+  if (HOME.portrait) o.image = absUrl("/media/" + HOME.portrait);
+  const same = ["instagram", "facebook", "youtube", "vimeo", "soundcloud"].map((k) => SITE[k]).filter(Boolean);
+  if (same.length) o.sameAs = same;
+  return ldJson(o);
+}
+
+function workLd(ctx) {
+  const lang = ctx.lang || I18N.default;
+  const o = {
+    "@context": "https://schema.org",
+    "@type": "MusicComposition",
+    name: String(localize(ctx.title, lang)),
+    composer: { "@type": "Person", name: SITE.name, url: siteUrl },
+    url: absUrl(ctx.page.url),
+    description: metaDescription(ctx),
+  };
+  const y = String(ctx.year ?? "").match(/\d{4}/);
+  if (y) o.dateCreated = y[0];
+  if (ctx.image && !/\.svg$/i.test(ctx.image)) o.image = absUrl("/media/" + ctx.image);
+  return ldJson(o);
+}
+
+function calendarLd(ctx) {
+  const lang = ctx.lang || I18N.default;
+  const works = (ctx.collections?.works || []).filter((w) => w.data.lang === lang);
+  const L = (v) => { const r = localize(v, lang, "calendar.yml"); return r === undefined || r === null ? "" : String(r); };
+  const events = (ctx.calendar || []).map((e) => {
+    const names = [], performed = [];
+    for (const w of e.works || []) {
+      const t = works.find((x) => x.fileSlug === w);
+      if (t) {
+        const title = L(t.data.title);
+        names.push(title);
+        performed.push({ "@type": "MusicComposition", name: title, url: absUrl(t.url) });
+      } else names.push(L(w));
+    }
+    const venue = L(e.venue), city = L(e.city), country = L(e.country);
+    const date = ymd(e.date);
+    const o = {
+      "@type": "MusicEvent",
+      name: names.join(", ") + " – " + (venue || city),
+      startDate: e.time ? `${date}T${e.time}${berlinOffset(date, e.time)}` : date,
+      eventStatus: "https://schema.org/EventScheduled",
+      eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+      location: {
+        "@type": "Place",
+        name: venue || city,
+        address: { "@type": "PostalAddress", addressLocality: city, ...(country ? { addressCountry: country } : {}) },
+      },
+      url: e.link || absUrl(ctx.page.url),
+    };
+    if (e.performers) o.performer = { "@type": "PerformingGroup", name: L(e.performers) };
+    if (performed.length) o.workPerformed = performed;
+    return o;
+  });
+  return ldJson({ "@context": "https://schema.org", "@graph": events });
+}
+
 const PRIVACY = {
   YouTube: "https://policies.google.com/privacy",
   Vimeo: "https://vimeo.com/privacy",
@@ -127,6 +271,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("media");
   eleventyConfig.addPassthroughCopy("css");
   eleventyConfig.addPassthroughCopy("js");
+  eleventyConfig.addPassthroughCopy({ "assets/icons": "/" });
   eleventyConfig.addPassthroughCopy({
     "node_modules/@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2": "fonts/instrument-sans.woff2",
     "node_modules/@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-italic.woff2": "fonts/instrument-sans-italic.woff2",
@@ -187,6 +332,15 @@ export default function (eleventyConfig) {
       };
     });
   });
+
+  // SEO
+  eleventyConfig.addFilter("absoluteUrl", (p) => absUrl(p));
+  eleventyConfig.addFilter("metaDescription", function () { return metaDescription(this.ctx); });
+  eleventyConfig.addFilter("ogImage", function () { return ogImage(this.ctx); });
+  eleventyConfig.addFilter("ogLocale", (code) => localeOf(code).replace("-", "_"));
+  eleventyConfig.addFilter("personLd", function () { return personLd(this.ctx); });
+  eleventyConfig.addFilter("workLd", function () { return workLd(this.ctx); });
+  eleventyConfig.addFilter("calendarLd", function () { return calendarLd(this.ctx); });
   eleventyConfig.addFilter("isoDate", (d) => ymd(d));
   // Cache busting: "/css/style.css" | asset -> "/css/style.css?v=<content hash>".
   // The tag changes only when the file's content changes, so browsers never pair a new page

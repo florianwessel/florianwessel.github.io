@@ -25,6 +25,7 @@ Every change is made by editing plain text files.
 13. [Interface texts (menus, labels, buttons)](#13-interface-texts-menus-labels-buttons)
 14. [Images and media files](#14-images-and-media-files)
 15. [Publishing and checking your changes](#15-publishing-and-checking-your-changes)
+   - [15.5 Search engines (Google)](#155-search-engines-google)
 16. [Troubleshooting](#16-troubleshooting)
 17. [Templates to copy](#17-templates-to-copy)
 
@@ -349,6 +350,7 @@ in the web address: `works/night-machine.md` becomes `florianwessel.eu/en/works/
 | `video` | no | yes | YouTube or Vimeo link, or a video file in `media/` (see [Videos and audio](#8-videos-and-audio)) |
 | `audio` | no | yes | SoundCloud link, or an audio file in `media/` |
 | `credit` | no | yes | One line in italics below the text, e.g. "Commissioned by…" |
+| `description` | no | yes | The text shown in search results and link previews (about 150 characters). If missing, it is made from the title, instrumentation, year and the first sentence of the note (see [Search engines](#155-search-engines-google)). Pages (info, imprint) can have the same optional `description` |
 
 Below the front matter comes the **description** in Markdown, with language sections.
 
@@ -944,6 +946,31 @@ sorts the dates correctly. To switch the nightly rebuild back on, make any chang
 
 **To test** how the dates will look on another day, add `?today=YYYY-MM-DD` to a page address,
 e.g. `florianwessel.eu/en/calendar/?today=2027-06-01`.
+
+### 15.5 Search engines (Google)
+
+**What the site does automatically.** You don't have to do anything for these:
+
+- A **sitemap** (`florianwessel.eu/sitemap.xml`) lists every page in both languages, so search engines find them all.
+- Every page gets a **description** for the search results and link previews. For a work it is made from the title, instrumentation, year and the first sentence of the text (poems and quotations are skipped). You can write your own with the `description` setting (see [All work settings](#72-all-work-settings)).
+- When a link to the site is shared (chat, social media), a **preview** with a picture appears: the work's main image, or the home page photo.
+- The **dates** in the calendar are published in a form Google understands, so concerts can appear in search results.
+- A small **"FW" icon** appears in the browser tab.
+
+To check a link preview, paste a page link (for example a work page) into a chat app such as WhatsApp or Signal and look at the preview. Previews are cached, so a changed image may show up later.
+
+**One-time setup: Google Search Console.** This tells Google that the site is yours and shows how people find it. It is free.
+
+1. Go to **search.google.com/search-console** and sign in with a Google account.
+2. Click **Add property** → choose **Domain** → enter `florianwessel.eu` → **Continue**.
+3. Google shows a **TXT record** (a line of text starting with `google-site-verification=`). Copy it.
+4. Log in at **Netim** (the domain provider) and open the **DNS zone** of florianwessel.eu. Add a new record next to the existing ones: type **TXT**, name **@** (or leave it empty), value: the copied text. Save.
+5. Back in Search Console click **Verify**. If it doesn't work right away, wait a few minutes (sometimes hours) and try again.
+6. In the left menu open **Sitemaps**, enter `sitemap.xml` and click **Submit**.
+
+It can take **days to a few weeks** until the pages show up on Google. That is normal.
+
+**Optional: Bing.** In **Bing Webmaster Tools** (bing.com/webmasters) you can import the site directly from Search Console with one click.
 
 ---
 

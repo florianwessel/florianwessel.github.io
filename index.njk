@@ -9,9 +9,12 @@ eleventyExcludeFromCollections: true
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ site.name }}</title>
   {%- for l in i18n.languages %}
-  <link rel="alternate" hreflang="{{ l.code }}" href="/{{ l.code }}/">
+  <link rel="alternate" hreflang="{{ l.code }}" href="{{ ("/" + l.code + "/") | absoluteUrl }}">
   {%- endfor %}
-  <link rel="alternate" hreflang="x-default" href="/">
+  <link rel="alternate" hreflang="x-default" href="{{ "/" | absoluteUrl }}">
+  <link rel="icon" href="/favicon.ico" sizes="32x32 48x48">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#111110" media="(prefers-color-scheme: dark)">
   <link rel="preload" href="/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
