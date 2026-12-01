@@ -1,6 +1,6 @@
 <ol class="events">
   {% for e in events %}
-  <li class="event">
+  <li class="event" data-date="{{ e.date | isoDate }}"{% if eventLimit and loop.index0 >= eventLimit %} hidden{% endif %}>
     <div class="event__date">
       <time datetime="{{ e.date | isoDate }}">{{ e.date | dateFormat }}</time>
       {% if e.time %}<span class="event__time">{{ e.time }}</span>{% endif %}

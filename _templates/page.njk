@@ -22,14 +22,14 @@ layout: base.njk
 </div>
 {% endif %}
 {% if showUpcoming %}
-{% set events = calendar | upcoming | limit(3) %}
-<section class="section">
-  <h2 class="label">{{ "upcoming" | t }}</h2>
-  {% if events.length %}
+{% set events = calendar | upcoming %}
+{% set eventLimit = 3 %}
+<section class="section" data-events-group>
+  <div data-events="upcoming" data-limit="3">
+    <h2 class="label">{{ "upcoming" | t }}</h2>
     {% include "partials/event-list.njk" %}
-  {% else %}
-    <p class="muted">{{ "noUpcoming" | t }}</p>
-  {% endif %}
+    <p class="muted" data-events-empty{% if events.length %} hidden{% endif %}>{{ "noUpcoming" | t }}</p>
+  </div>
   <p class="more"><a href="/{{ lang }}/calendar/">{{ "fullCalendar" | t }} →</a></p>
 </section>
 {% endif %}

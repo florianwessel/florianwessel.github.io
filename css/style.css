@@ -336,6 +336,7 @@ video.player { background: var(--surface); border-radius: var(--radius); }
 }
 
 /* Events */
+[hidden] { display: none !important; }
 .events { list-style: none; }
 .event {
   display: grid;

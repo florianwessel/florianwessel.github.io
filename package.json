@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "start": "eleventy --serve",
-    "build": "eleventy"
+    "build": "eleventy",
+    "docs": "node scripts/build-docs.mjs"
   },
   "devDependencies": {
     "@11ty/eleventy": "^3.0.0",

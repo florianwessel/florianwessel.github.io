@@ -155,7 +155,7 @@ Named by the **relationship** between elements:
 | **Info layout** | Page title above; intro + sections left, portrait (240px, 4:5) right, top-aligned with the intro text. |
 | **Work card** | 4:3 image, caption *below* the image (title, then "year · instrumentation" muted). Slight zoom on hover. |
 | **Work detail** | 16:9 hero image → title → meta sidebar (`<dl>`) + description column → video/audio → gallery → performances. |
-| **Event row** | Date (+ time) · work(s) with optional note + performers · venue + city/country · optional "Details ↗". Hairline separators. Used on the calendar, the home page and work pages. |
+| **Event row** | Date (+ time) · work(s) with optional note + performers · venue + city/country · optional "Details ↗". Hairline separators. Used on the calendar, the home page and work pages. Upcoming/past is split at build time and re-checked in the browser against today's date (Europe/Berlin), so it stays correct without rebuilds; `?today=YYYY-MM-DD` simulates a date for testing. |
 | **Embed facade** | Click-to-load placeholder for YouTube/Vimeo/SoundCloud (GDPR): surface background, dimmed local work image, play button, provider privacy note and fallback link. |
 | **Language switcher** | "EN · DE" in the header (after the nav, `--space-m` away) and in the footer. `--text-meta`, `--text-muted`, gap `--space-2xs`, baseline-aligned. Current language: plain `--text` span with `aria-current="true"`; others are links with `lang`/`hreflang`/`data-lang` and a `title` with the language name. |
 | **Footer** | Hairline top border, nav repeated, social links (only non-empty ones), email, imprint, copyright. |

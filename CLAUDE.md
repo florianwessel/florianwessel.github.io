@@ -47,6 +47,10 @@ Build a modern personal portfolio site (composer/artist style) for a static host
 - Deployments time out after 10 minutes
 - Binary files stay in git history forever, so avoid replacing large media often
 
+## User guide (keep up to date)
+
+`docs/private/user-guide.md` (**git-ignored, kept out of the public repo for now**) is the editor-facing guide to adding and changing content (works, calendar, info page, media, video/audio embeds, translations), with examples of every feature. **Whenever a change affects content fields, file locations, editing workflow, supported embeds or translations, update `docs/private/user-guide.md` in the same change and run `npm run docs`** to regenerate `docs/private/user-guide.html` and `docs/private/user-guide.pdf` (needs Edge or Chrome). Verify that new examples actually build.
+
 ## Private docs
 
 Docs that must not go into the public repo live in `docs/private/` (git-ignored, also excluded from the site build via `docs/**`). Other files in `docs/` are committed.

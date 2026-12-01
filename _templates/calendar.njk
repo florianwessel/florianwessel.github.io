@@ -2,14 +2,18 @@
 layout: base.njk
 ---
 <h1 class="page-title">{{ title | localize }}</h1>
-<section class="section section--first">
-  <h2 class="label">{{ "upcoming" | t }}</h2>
-  {% set events = calendar | upcoming %}
-  {% if events.length %}{% include "partials/event-list.njk" %}
-  {% else %}<p class="muted">{{ "noUpcoming" | t }}</p>{% endif %}
-</section>
-<section class="section">
-  <h2 class="label">{{ "past" | t }}</h2>
-  {% set events = calendar | past %}
-  {% include "partials/event-list.njk" %}
-</section>
+{% set upcomingEvents = calendar | upcoming %}
+{% set pastEvents = calendar | past %}
+<div data-events-group>
+  <section class="section section--first" data-events="upcoming">
+    <h2 class="label">{{ "upcoming" | t }}</h2>
+    {% set events = upcomingEvents %}
+    {% include "partials/event-list.njk" %}
+    <p class="muted" data-events-empty{% if upcomingEvents.length %} hidden{% endif %}>{{ "noUpcoming" | t }}</p>
+  </section>
+  <section class="section" data-events="past"{% if not pastEvents.length %} hidden{% endif %}>
+    <h2 class="label">{{ "past" | t }}</h2>
+    {% set events = pastEvents %}
+    {% include "partials/event-list.njk" %}
+  </section>
+</div>

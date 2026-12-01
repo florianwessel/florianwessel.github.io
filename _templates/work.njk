@@ -34,18 +34,18 @@ layout: base.njk
   {% set upcomingEvents = related | upcoming %}
   {% set pastEvents = related | past %}
   {% if upcomingEvents.length or pastEvents.length %}
-  <section class="section">
+  <section class="section" data-events-group>
     <h2 class="label">{{ "performances" | t }}</h2>
-    {% if upcomingEvents.length %}
+    <div data-events="upcoming"{% if not upcomingEvents.length %} hidden{% endif %}>
       {% set events = upcomingEvents %}
       <h3 class="sublabel">{{ "upcoming" | t }}</h3>
       {% include "partials/event-list.njk" %}
-    {% endif %}
-    {% if pastEvents.length %}
+    </div>
+    <div data-events="past"{% if not pastEvents.length %} hidden{% endif %}>
       {% set events = pastEvents %}
       <h3 class="sublabel">{{ "past" | t }}</h3>
       {% include "partials/event-list.njk" %}
-    {% endif %}
+    </div>
   </section>
   {% endif %}
 </article>
