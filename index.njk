@@ -15,7 +15,7 @@ eleventyExcludeFromCollections: true
   <meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#111110" media="(prefers-color-scheme: dark)">
   <link rel="preload" href="/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="{{ "/css/style.css" | asset }}">
   <script>
     // Forward to the visitor's language: stored choice, then browser language, then default.
     (function () {
@@ -47,6 +47,6 @@ eleventyExcludeFromCollections: true
       {%- endfor -%}
     </nav>
   </main>
-  <script src="/js/site.js" defer></script>
+  <script src="{{ "/js/site.js" | asset }}" defer></script>
 </body>
 </html>

@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import { createHash } from "node:crypto";
 import yaml from "js-yaml";
 
 const esc = (s) =>
@@ -187,6 +188,13 @@ export default function (eleventyConfig) {
     });
   });
   eleventyConfig.addFilter("isoDate", (d) => ymd(d));
+  // Cache busting: "/css/style.css" | asset -> "/css/style.css?v=<content hash>".
+  // The tag changes only when the file's content changes, so browsers never pair a new page
+  // with an old cached stylesheet/script.
+  eleventyConfig.addFilter("asset", (url) => {
+    const hash = createHash("md5").update(fs.readFileSync("." + url)).digest("hex").slice(0, 8);
+    return `${url}?v=${hash}`;
+  });
   eleventyConfig.addFilter("limit", (arr, n) => (arr || []).slice(0, n));
   // Resolve a slug to a work object (or undefined)
   eleventyConfig.addFilter("workBySlug", (works, slug) =>

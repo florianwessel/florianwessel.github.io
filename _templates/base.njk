@@ -13,7 +13,7 @@
   <meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#111110" media="(prefers-color-scheme: dark)">
   <link rel="preload" href="/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="{{ "/css/style.css" | asset }}">
 </head>
 <body>
   {% set base = "/" + lang + "/" %}
@@ -57,6 +57,6 @@
       <p class="site-footer__meta"><a href="{{ base }}imprint/">{{ "imprint" | t }}</a> <span>© {{ currentYear }} {{ site.name }}</span></p>
     </div>
   </footer>
-  <script src="/js/site.js" defer></script>
+  <script src="{{ "/js/site.js" | asset }}" defer></script>
 </body>
 </html>

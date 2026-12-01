@@ -68,6 +68,8 @@ Append an entry to `calendar.yml`. `works` is a list of work slugs (linked autom
 
 Push to `main`. The workflow in `.github/workflows/deploy.yml` builds and publishes to GitHub Pages (enable Pages with source "GitHub Actions" in the repository settings). It also runs nightly.
 
+Stylesheet and script are linked with a content fingerprint (`/css/style.css?v=<hash>`, via the `asset` filter in `eleventy.config.js`), so browsers load a fresh copy whenever the file changes and never combine a new page with an old cached script. Use `{{ "/path/file" | asset }}` for any new CSS/JS file.
+
 ## Design system
 
 Colours, font, type scale, spacing, layout and components are documented in [docs/design-system.md](docs/design-system.md).
