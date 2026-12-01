@@ -1,0 +1,50 @@
+---
+layout: base.njk
+---
+<article class="work">
+  {% if image %}
+  <img class="work__hero" src="/media/{{ image }}" alt="{{ title }}" width="1600" height="900">
+  {% endif %}
+  <h1 class="work__title">{{ title }}</h1>
+
+  <div class="work__body">
+    <dl class="meta">
+      {% if year %}<div><dt class="label">Year</dt><dd>{{ year }}</dd></div>{% endif %}
+      {% if instrumentation %}<div><dt class="label">Instrumentation</dt><dd>{{ instrumentation }}</dd></div>{% endif %}
+      {% if duration %}<div><dt class="label">Duration</dt><dd>{{ duration }}</dd></div>{% endif %}
+    </dl>
+    <div class="work__content">
+      <div class="prose">{{ content | safe }}</div>
+      {% if credit %}<p class="credit">{{ credit }}</p>{% endif %}
+      {% if video %}{% video video, title, image %}{% endif %}
+      {% if audio %}{% audio audio, title, image %}{% endif %}
+    </div>
+  </div>
+
+  {% if gallery and gallery.length %}
+  <section class="gallery" aria-label="Gallery">
+    {% for g in gallery %}
+    <img src="/media/{{ g }}" alt="{{ title }}, image {{ loop.index }}" width="1600" height="1200" loading="lazy">
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  {% set related = calendar | eventsForWork(page.fileSlug) %}
+  {% set upcomingEvents = related | upcoming %}
+  {% set pastEvents = related | past %}
+  {% if upcomingEvents.length or pastEvents.length %}
+  <section class="section">
+    <h2 class="label">Performances</h2>
+    {% if upcomingEvents.length %}
+      {% set events = upcomingEvents %}
+      <h3 class="sublabel">Upcoming</h3>
+      {% include "partials/event-list.njk" %}
+    {% endif %}
+    {% if pastEvents.length %}
+      {% set events = pastEvents %}
+      <h3 class="sublabel">Past</h3>
+      {% include "partials/event-list.njk" %}
+    {% endif %}
+  </section>
+  {% endif %}
+</article>

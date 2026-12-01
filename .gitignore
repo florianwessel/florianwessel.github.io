@@ -1,0 +1,5 @@
+node_modules/
+_site/
+
+# Private docs (not for the public repo)
+docs/private/

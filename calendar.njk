@@ -1,0 +1,17 @@
+---
+layout: base.njk
+title: Calendar
+permalink: /calendar/
+---
+<h1 class="page-title">Calendar</h1>
+<section class="section section--first">
+  <h2 class="label">Upcoming</h2>
+  {% set events = calendar | upcoming %}
+  {% if events.length %}{% include "partials/event-list.njk" %}
+  {% else %}<p class="muted">No upcoming dates at the moment.</p>{% endif %}
+</section>
+<section class="section">
+  <h2 class="label">Past</h2>
+  {% set events = calendar | past %}
+  {% include "partials/event-list.njk" %}
+</section>

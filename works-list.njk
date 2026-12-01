@@ -1,0 +1,14 @@
+---
+layout: base.njk
+title: Complete list of works
+permalink: /works/list/
+---
+<h1 class="page-title">Complete list of works</h1>
+<ul class="worklist">
+  {% for w in collections.works %}
+  <li>
+    <a href="{{ w.url }}">{{ w.data.title }}</a> — {{ w.data.instrumentation }}{% if w.data.duration %} ({{ w.data.duration }}){% endif %} <span class="muted">({{ w.data.year }})</span>
+  </li>
+  {% endfor %}
+</ul>
+<p class="more"><a href="/works/">← Selected works</a></p>

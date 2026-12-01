@@ -1,0 +1,26 @@
+<ol class="events">
+  {% for e in events %}
+  <li class="event">
+    <div class="event__date">
+      <time datetime="{{ e.date | isoDate }}">{{ e.date | dateFormat }}</time>
+      {% if e.time %}<span class="event__time">{{ e.time }}</span>{% endif %}
+    </div>
+    <div class="event__main">
+      <div class="event__works">
+        {%- for w in e.works -%}
+          {%- set target = collections.works | workBySlug(w) -%}
+          {%- if target -%}<a href="{{ target.url }}">{{ target.data.title }}</a>{%- else -%}{{ w }}{%- endif -%}
+          {%- if not loop.last %}, {% endif -%}
+        {%- endfor -%}
+        {% if e.note %}<span class="event__note"> {{ e.note }}</span>{% endif %}
+      </div>
+      {% if e.performers %}<div class="event__performers">{{ e.performers }}</div>{% endif %}
+    </div>
+    <div class="event__place">
+      <div>{{ e.venue }}</div>
+      <div class="event__city">{{ e.city }}{% if e.country %}, {{ e.country }}{% endif %}</div>
+    </div>
+    <div class="event__link">{% if e.link %}<a href="{{ e.link }}" rel="noopener">Details ↗</a>{% endif %}</div>
+  </li>
+  {% endfor %}
+</ol>
