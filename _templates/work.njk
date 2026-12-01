@@ -2,29 +2,30 @@
 layout: base.njk
 ---
 <article class="work">
+  {% set workTitle = title | localize %}
   {% if image %}
-  <img class="work__hero" src="/media/{{ image }}" alt="{{ title }}" width="1600" height="900">
+  <img class="work__hero" src="/media/{{ image }}" alt="{{ workTitle }}" width="1600" height="900">
   {% endif %}
-  <h1 class="work__title">{{ title }}</h1>
+  <h1 class="work__title">{{ workTitle }}</h1>
 
   <div class="work__body">
     <dl class="meta">
-      {% if year %}<div><dt class="label">Year</dt><dd>{{ year }}</dd></div>{% endif %}
-      {% if instrumentation %}<div><dt class="label">Instrumentation</dt><dd>{{ instrumentation }}</dd></div>{% endif %}
-      {% if duration %}<div><dt class="label">Duration</dt><dd>{{ duration }}</dd></div>{% endif %}
+      {% if year %}<div><dt class="label">{{ "year" | t }}</dt><dd>{{ year }}</dd></div>{% endif %}
+      {% if instrumentation %}<div><dt class="label">{{ "instrumentation" | t }}</dt><dd>{{ instrumentation | localize }}</dd></div>{% endif %}
+      {% if duration %}<div><dt class="label">{{ "duration" | t }}</dt><dd>{{ duration }}</dd></div>{% endif %}
     </dl>
     <div class="work__content">
-      <div class="prose">{{ content | safe }}</div>
-      {% if credit %}<p class="credit">{{ credit }}</p>{% endif %}
-      {% if video %}{% video video, title, image %}{% endif %}
-      {% if audio %}{% audio audio, title, image %}{% endif %}
+      <div class="prose">{{ content | langSection | safe }}</div>
+      {% if credit %}<p class="credit">{{ credit | localize }}</p>{% endif %}
+      {% if video %}{% video video | localize, workTitle, image %}{% endif %}
+      {% if audio %}{% audio audio | localize, workTitle, image %}{% endif %}
     </div>
   </div>
 
   {% if gallery and gallery.length %}
-  <section class="gallery" aria-label="Gallery">
+  <section class="gallery" aria-label="{{ "gallery" | t }}">
     {% for g in gallery %}
-    <img src="/media/{{ g }}" alt="{{ title }}, image {{ loop.index }}" width="1600" height="1200" loading="lazy">
+    <img src="/media/{{ g }}" alt="{{ workTitle }}, {{ "image" | t }} {{ loop.index }}" width="1600" height="1200" loading="lazy">
     {% endfor %}
   </section>
   {% endif %}
@@ -34,15 +35,15 @@ layout: base.njk
   {% set pastEvents = related | past %}
   {% if upcomingEvents.length or pastEvents.length %}
   <section class="section">
-    <h2 class="label">Performances</h2>
+    <h2 class="label">{{ "performances" | t }}</h2>
     {% if upcomingEvents.length %}
       {% set events = upcomingEvents %}
-      <h3 class="sublabel">Upcoming</h3>
+      <h3 class="sublabel">{{ "upcoming" | t }}</h3>
       {% include "partials/event-list.njk" %}
     {% endif %}
     {% if pastEvents.length %}
       {% set events = pastEvents %}
-      <h3 class="sublabel">Past</h3>
+      <h3 class="sublabel">{{ "past" | t }}</h3>
       {% include "partials/event-list.njk" %}
     {% endif %}
   </section>

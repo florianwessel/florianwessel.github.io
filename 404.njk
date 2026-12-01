@@ -1,0 +1,25 @@
+---
+permalink: /404.html
+eleventyExcludeFromCollections: true
+---
+<!doctype html>
+<html lang="{{ i18n.default }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>404 — {{ site.name }}</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111110" media="(prefers-color-scheme: dark)">
+  <link rel="preload" href="/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main class="landing">
+    <p class="landing__name">{{ site.name }}</p>
+    {%- for l in i18n.languages %}
+    <p class="landing__links" lang="{{ l.code }}">{{ i18n.strings[l.code].notFound }} <a href="/{{ l.code }}/" hreflang="{{ l.code }}">{{ l.name }} →</a></p>
+    {%- endfor %}
+  </main>
+</body>
+</html>

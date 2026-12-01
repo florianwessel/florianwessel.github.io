@@ -1,27 +1,36 @@
 <!doctype html>
-<html lang="en">
+<html lang="{{ lang }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% if page.url == "/" %}{{ site.name }}{% else %}{{ title }} — {{ site.name }}{% endif %}</title>
-  <meta name="description" content="{{ site.description }}">
+  {% set alts = page | alternates(collections.all) %}
+  <title>{% if page.url == "/" + lang + "/" %}{{ site.name }}{% else %}{{ title | localize }} — {{ site.name }}{% endif %}</title>
+  <meta name="description" content="{{ 'siteDescription' | t }}">
+  {%- for a in alts %}{% if not a.missing %}
+  <link rel="alternate" hreflang="{{ a.code }}" href="{{ a.url }}">
+  {%- endif %}{% endfor %}
+  <link rel="alternate" hreflang="x-default" href="/">
   <meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#111110" media="(prefers-color-scheme: dark)">
   <link rel="preload" href="/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
-  {% set inWorks = page.url.startsWith("/works/") %}
-  {% set inCalendar = page.url.startsWith("/calendar/") %}
-  {% set inInfo = page.url == "/" %}
+  {% set base = "/" + lang + "/" %}
+  {% set inWorks = page.url.startsWith(base + "works/") %}
+  {% set inCalendar = page.url.startsWith(base + "calendar/") %}
+  {% set inInfo = page.url == base %}
   <header class="site-header">
     <div class="container site-header__inner">
-      <a class="site-name" href="/">{{ site.name }}</a>
-      <nav class="nav" aria-label="Main">
-        <a href="/works/"{% if inWorks %} aria-current="page"{% endif %}>Works</a>
-        <a href="/calendar/"{% if inCalendar %} aria-current="page"{% endif %}>Calendar</a>
-        <a href="/"{% if inInfo %} aria-current="page"{% endif %}>Info</a>
-      </nav>
+      <a class="site-name" href="{{ base }}">{{ site.name }}</a>
+      <div class="site-header__end">
+        <nav class="nav" aria-label="{{ 'navMain' | t }}">
+          <a href="{{ base }}works/"{% if inWorks %} aria-current="page"{% endif %}>{{ "works" | t }}</a>
+          <a href="{{ base }}calendar/"{% if inCalendar %} aria-current="page"{% endif %}>{{ "calendar" | t }}</a>
+          <a href="{{ base }}"{% if inInfo %} aria-current="page"{% endif %}>{{ "info" | t }}</a>
+        </nav>
+        {% include "partials/lang-switch.njk" %}
+      </div>
     </div>
   </header>
 
@@ -31,10 +40,10 @@
 
   <footer class="site-footer">
     <div class="container site-footer__inner">
-      <nav class="nav" aria-label="Footer">
-        <a href="/works/">Works</a>
-        <a href="/calendar/">Calendar</a>
-        <a href="/">Info</a>
+      <nav class="nav" aria-label="{{ 'navFooter' | t }}">
+        <a href="{{ base }}works/">{{ "works" | t }}</a>
+        <a href="{{ base }}calendar/">{{ "calendar" | t }}</a>
+        <a href="{{ base }}">{{ "info" | t }}</a>
       </nav>
       <ul class="social">
         {% if site.instagram %}<li><a href="{{ site.instagram }}" rel="me">Instagram</a></li>{% endif %}
@@ -44,9 +53,10 @@
         {% if site.soundcloud %}<li><a href="{{ site.soundcloud }}" rel="me">SoundCloud</a></li>{% endif %}
         {% if site.email %}<li><a href="mailto:{{ site.email }}">Email</a></li>{% endif %}
       </ul>
-      <p class="site-footer__meta"><a href="/imprint/">Imprint</a> <span>© {{ currentYear }} {{ site.name }}</span></p>
+      {% include "partials/lang-switch.njk" %}
+      <p class="site-footer__meta"><a href="{{ base }}imprint/">{{ "imprint" | t }}</a> <span>© {{ currentYear }} {{ site.name }}</span></p>
     </div>
   </footer>
-  <script src="/js/embeds.js" defer></script>
+  <script src="/js/site.js" defer></script>
 </body>
 </html>

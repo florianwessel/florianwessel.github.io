@@ -1,0 +1,16 @@
+---
+layout: base.njk
+---
+<h1 class="page-title">{{ title | localize }}</h1>
+<ul class="grid">
+  {% for w in collections.works | byLang(lang) %}{% if w.data.featured %}
+  <li>
+    <a class="card" href="{{ w.url }}">
+      <span class="card__img"><img src="/media/{{ w.data.image }}" alt="{{ w.data.title | localize }}" width="1600" height="1200" loading="lazy"></span>
+      <span class="card__title">{{ w.data.title | localize }}</span>
+      <span class="card__meta">{{ w.data.year }} · {{ w.data.instrumentation | localize }}</span>
+    </a>
+  </li>
+  {% endif %}{% endfor %}
+</ul>
+<p class="more"><a href="/{{ lang }}/works/list/">{{ "completeList" | t }} →</a></p>

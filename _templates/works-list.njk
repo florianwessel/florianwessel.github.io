@@ -1,0 +1,12 @@
+---
+layout: base.njk
+---
+<h1 class="page-title">{{ title | localize }}</h1>
+<ul class="worklist">
+  {% for w in collections.works | byLang(lang) %}
+  <li>
+    <a href="{{ w.url }}">{{ w.data.title | localize }}</a> — {{ w.data.instrumentation | localize }}{% if w.data.duration %} ({{ w.data.duration }}){% endif %} <span class="muted">({{ w.data.year }})</span>
+  </li>
+  {% endfor %}
+</ul>
+<p class="more"><a href="/{{ lang }}/works/">← {{ "selectedWorks" | t }}</a></p>

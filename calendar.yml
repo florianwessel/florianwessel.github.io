@@ -1,18 +1,20 @@
+# Text fields (note, venue, performers, city, country, works entries) may be a plain string
+# or {en: ..., de: ...}.
 - date: 2025-03-08
   time: "19:30"
   works: [low-tide]
   performers: Example Quartet
   venue: Example Chamber Hall
   city: Hamburg
-  country: Germany
+  country: { en: Germany, de: Deutschland }
 
 - date: 2025-06-21
   works: [small-weather]
-  note: Open-air version
+  note: { en: Open-air version, de: Open-Air-Version }
   performers: Example Vocal Ensemble
   venue: Example Park Stage
   city: Berlin
-  country: Germany
+  country: { en: Germany, de: Deutschland }
   link: https://example.com
 
 - date: 2025-10-11
@@ -21,16 +23,16 @@
   performers: Example Clarinettist
   venue: Example Studio
   city: Vienna
-  country: Austria
+  country: { en: Austria, de: Österreich }
 
 - date: 2026-04-18
   time: "19:00"
   works: [night-machine]
-  note: premiere
+  note: { en: premiere, de: Uraufführung }
   performers: Example Ensemble
   venue: Example Festival Hall
   city: Cologne
-  country: Germany
+  country: { en: Germany, de: Deutschland }
   link: https://example.com
 
 - date: 2026-09-05
@@ -38,7 +40,7 @@
   performers: Example Quartet and Example Vocal Ensemble
   venue: Example Church
   city: Leipzig
-  country: Germany
+  country: { en: Germany, de: Deutschland }
 
 - date: 2026-11-30
   time: "20:00"
@@ -46,25 +48,25 @@
   performers: Example Pianist
   venue: Example Concert Room
   city: Berlin
-  country: Germany
+  country: { en: Germany, de: Deutschland }
   link: https://example.com
 
 - date: 2026-12-12
   time: "20:00"
   works: [night-machine]
-  note: version for ensemble and tape
+  note: { en: version for ensemble and tape, de: Version für Ensemble und Zuspielband }
   performers: Ensemble Example
   venue: Example Hall
   city: Berlin
-  country: Germany
+  country: { en: Germany, de: Deutschland }
   link: https://example.com
 
 - date: 2027-02-20
-  works: [TBA]
-  performers: To be announced
+  works: [{ en: TBA, de: offen }]
+  performers: { en: To be announced, de: Wird bekannt gegeben }
   venue: Example Theatre
   city: Zurich
-  country: Switzerland
+  country: { en: Switzerland, de: Schweiz }
 
 - date: 2027-04-03
   time: "18:00"
@@ -72,7 +74,7 @@
   performers: Example Pianist
   venue: Example Museum Auditorium
   city: Amsterdam
-  country: Netherlands
+  country: { en: Netherlands, de: Niederlande }
   link: https://example.com
 
 - date: 2027-06-12
@@ -81,4 +83,4 @@
   performers: Example Ensemble
   venue: Example Summer Festival
   city: Lisbon
-  country: Portugal
+  country: { en: Portugal, de: Portugal }

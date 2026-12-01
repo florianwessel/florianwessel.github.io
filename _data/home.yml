@@ -1,0 +1,8 @@
+# Home page images. `alt` and `caption` may be a plain string or {en: ..., de: ...}.
+portrait: portrait.svg
+hero:
+  - src: title.jpg
+    alt:
+      en: Concert stage with two racks of suspended metal plates and a loudspeaker
+      de: Konzertbühne mit zwei Gestellen aufgehängter Metallplatten und einem Lautsprecher
+    # caption: optional short caption

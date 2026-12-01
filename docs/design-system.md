@@ -151,12 +151,13 @@ Named by the **relationship** between elements:
 | Component | Notes |
 |---|---|
 | **Header** | Brand left (`--text-brand`), nav right (`--text-nav`), aligned on the baseline; nav wraps under the name on narrow screens. Current section: accent colour + `aria-current`. |
-| **Hero** (home) | First entry of the `hero` list in `info.md`. Container width, 16:9 on desktop, 4:3 on phones, `object-position: 50% 55%`, loaded with high priority. Ready to become a carousel. |
+| **Hero** (home) | First entry of the `hero` list in `_data/home.yml`. Container width, 16:9 on desktop, 4:3 on phones, `object-position: 50% 55%`, loaded with high priority. Ready to become a carousel. |
 | **Info layout** | Page title above; intro + sections left, portrait (240px, 4:5) right, top-aligned with the intro text. |
 | **Work card** | 4:3 image, caption *below* the image (title, then "year · instrumentation" muted). Slight zoom on hover. |
 | **Work detail** | 16:9 hero image → title → meta sidebar (`<dl>`) + description column → video/audio → gallery → performances. |
 | **Event row** | Date (+ time) · work(s) with optional note + performers · venue + city/country · optional "Details ↗". Hairline separators. Used on the calendar, the home page and work pages. |
 | **Embed facade** | Click-to-load placeholder for YouTube/Vimeo/SoundCloud (GDPR): surface background, dimmed local work image, play button, provider privacy note and fallback link. |
+| **Language switcher** | "EN · DE" in the header (after the nav, `--space-m` away) and in the footer. `--text-meta`, `--text-muted`, gap `--space-2xs`, baseline-aligned. Current language: plain `--text` span with `aria-current="true"`; others are links with `lang`/`hreflang`/`data-lang` and a `title` with the language name. |
 | **Footer** | Hairline top border, nav repeated, social links (only non-empty ones), email, imprint, copyright. |
 
 ## Motion

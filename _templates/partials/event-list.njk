@@ -8,19 +8,19 @@
     <div class="event__main">
       <div class="event__works">
         {%- for w in e.works -%}
-          {%- set target = collections.works | workBySlug(w) -%}
-          {%- if target -%}<a href="{{ target.url }}">{{ target.data.title }}</a>{%- else -%}{{ w }}{%- endif -%}
+          {%- set target = collections.works | byLang(lang) | workBySlug(w) -%}
+          {%- if target -%}<a href="{{ target.url }}">{{ target.data.title | localize }}</a>{%- else -%}{{ w | localize }}{%- endif -%}
           {%- if not loop.last %}, {% endif -%}
         {%- endfor -%}
-        {% if e.note %}<span class="event__note"> {{ e.note }}</span>{% endif %}
+        {% if e.note %}<span class="event__note"> {{ e.note | localize }}</span>{% endif %}
       </div>
-      {% if e.performers %}<div class="event__performers">{{ e.performers }}</div>{% endif %}
+      {% if e.performers %}<div class="event__performers">{{ e.performers | localize }}</div>{% endif %}
     </div>
     <div class="event__place">
-      <div>{{ e.venue }}</div>
-      <div class="event__city">{{ e.city }}{% if e.country %}, {{ e.country }}{% endif %}</div>
+      <div>{{ e.venue | localize }}</div>
+      <div class="event__city">{{ e.city | localize }}{% if e.country %}, {{ e.country | localize }}{% endif %}</div>
     </div>
-    <div class="event__link">{% if e.link %}<a href="{{ e.link }}" rel="noopener">Details ↗</a>{% endif %}</div>
+    <div class="event__link">{% if e.link %}<a href="{{ e.link }}" rel="noopener">{{ "details" | t }} ↗</a>{% endif %}</div>
   </li>
   {% endfor %}
 </ol>

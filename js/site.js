@@ -15,3 +15,12 @@ document.addEventListener("click", (e) => {
   box.removeAttribute("style");
   f.focus();
 });
+
+// Remember the visitor's explicit language choice (used by the root page redirect).
+document.addEventListener("click", (e) => {
+  const a = e.target.closest("a[data-lang]");
+  if (!a) return;
+  try {
+    localStorage.setItem("lang", a.dataset.lang);
+  } catch (_) {}
+});

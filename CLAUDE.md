@@ -27,7 +27,7 @@ Build a modern personal portfolio site (composer/artist style) for a static host
 ## Decisions made
 
 1. **Hosting:** GitHub Pages, deployed by a GitHub Actions workflow on every push.
-2. **No CMS for now.** Content lives in plain text files in the git repo; git handles versioning. A CMS may be added later. If so, use **Sveltia CMS** (Decap-compatible) with **GitHub personal-access-token login**, which needs no OAuth proxy and no Cloudflare account. Content files should stay compatible with that.
+2. **No CMS for now.** Content lives in plain text files in the git repo; git handles versioning. A CMS may be added later. If so, use **Sveltia CMS** (Decap-compatible) with **GitHub personal-access-token login**, which needs no OAuth proxy and no Cloudflare account. Content files should stay compatible with that. Note: content uses single-source files with per-field translations ({en, de}) and `<!-- lang: xx -->` body sections (decided 2026-12-01, to avoid duplicating shared data). Decap/Sveltia expect their own i18n layouts (multiple_folders / multiple_files / single_file), so adopting a CMS later requires a one-off migration script (or custom CMS configuration) to convert the content files.
 3. **Content format:** Markdown with YAML front matter. Keep the markup simple (bold, italic, links, paragraphs, headings).
 4. **Static site generator:** **Eleventy (11ty)**, chosen for minimalism and templates close to plain HTML.
 5. **Media:**
@@ -36,6 +36,8 @@ Build a modern personal portfolio site (composer/artist style) for a static host
    - Full-length videos: Vimeo or YouTube embeds. Long audio: SoundCloud/Bandcamp embeds (or object storage later).
    - Each work's `video`/`audio` field accepts **either a local file or an external URL**; the template picks the right player (HTML5 `<video>`/`<audio>` vs. Vimeo/YouTube/SoundCloud embed).
    - Nice-to-have: a small script (ffmpeg) that compresses videos to web settings before committing.
+
+6. **Languages (decided 2026-12-01):** English + German, extensible. Every page lives under a language prefix (`/en/…`, `/de/…`); the bare root `/` detects the language (stored choice, then browser language) and forwards, falling back to **English**. A subtle "EN · DE" switcher sits in **header and footer** and links to the same page in the other language. Content is **single-source**: one file per work (`works/<slug>.md`) and per page (`pages/*`), and Eleventy pagination over the language list generates one page per language. Any front-matter field is either a plain value (same in all languages) or `{en: …, de: …}`; long text uses `<!-- lang: xx -->` sections in the body. Missing translations fall back to English with a build warning. UI strings and the language list are in `_data/i18n.yml`; shared data (`calendar.yml`, `_data/home.yml`) accepts `{en: …, de: …}` for text fields. No i18n plugin: small filters in `eleventy.config.js`. See README, "Languages".
 
 ## GitHub Pages limits to respect
 
@@ -52,9 +54,9 @@ Docs that must not go into the public repo live in `docs/private/` (git-ignored,
 ## Proposed repo layout
 
 ```
-works/          one .md file per work
+works/          one .md file per work (works/<slug>.md, translations inline)
 calendar.yml    all events in one list
-info.md         bio, awards, education, etc.
+pages/          info.md, imprint.md and small templates (works, works-list, calendar); one source per page, translations inline
 media/          images, audio, short videos
 _templates/     Eleventy layouts/partials (rarely edited by the user)
 .github/workflows/deploy.yml
@@ -62,31 +64,46 @@ _templates/     Eleventy layouts/partials (rarely edited by the user)
 
 ### Example work file: `works/night-machine.md`
 
+Single source: shared facts once, translated fields as `{en, de}`, long text in `<!-- lang: xx -->` sections.
+
 ```markdown
 ---
-title: Night Machine
+title: Night Machine            # plain value = same in every language
 year: 2024
-instrumentation: ensemble of 6, electronics
 duration: 18'
-image: night-machine.jpg
-video: https://vimeo.com/123456789
-audio: night-machine-excerpt.mp3
+featured: true                  # tile on the works grid (false = complete list only)
+image: night-machine.jpg        # file in media/
+gallery: [night-machine-1.jpg, night-machine-2.jpg]
+video: https://vimeo.com/123456789   # or a local file in media/
+audio: night-machine-excerpt.mp3     # or a SoundCloud URL
+instrumentation:
+  en: ensemble of 6 and electronics
+  de: Ensemble (6 Spieler) und Elektronik
+credit:
+  en: Commissioned by Example Festival
+  de: Auftragswerk des Example Festivals
 ---
+<!-- lang: en -->
+A piece for six players and **motorized objects**.
 
-A piece for six players and **motorized objects**. Premiered by
-[Ensemble X](https://example.com) in Berlin.
+<!-- lang: de -->
+Ein Stück für sechs Spieler und **motorisierte Objekte**.
 ```
-
-(Field list is provisional; finalize it after seeing the reference Works pages.)
 
 ### Example calendar: `calendar.yml`
 
 ```yaml
 - date: 2026-03-14
-  work: Night Machine
+  time: "20:00"                 # optional
+  works: [night-machine]        # work file names, or free text like TBA
+  note:                         # optional; any text field may be {en, de}
+    en: version for ensemble and tape
+    de: Fassung für Ensemble und Zuspiel
+  performers: Ensemble X
   venue: Radialsystem
   city: Berlin
-  link: https://example.com
+  country: { en: Germany, de: Deutschland }
+  link: https://example.com     # optional
 ```
 
 The site splits events into **upcoming** and **past** automatically by date (at build time; consider a scheduled nightly rebuild so the split stays current).

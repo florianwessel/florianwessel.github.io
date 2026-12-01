@@ -1,0 +1,74 @@
+# Languages and UI strings. To add a language: add an entry to `languages`,
+# a block under `strings`, then add the new language key / body section to the
+# content files in works/ and pages/ (see README, Languages).
+default: en
+languages:
+  - { code: en, name: English, locale: en-GB }
+  - { code: de, name: Deutsch, locale: de-DE }
+strings:
+  en:
+    works: Works
+    calendar: Calendar
+    info: Info
+    imprint: Imprint
+    upcoming: Upcoming
+    past: Past
+    performances: Performances
+    details: Details
+    fullCalendar: Full calendar
+    completeList: Complete list of works
+    selectedWorks: Selected works
+    noUpcoming: No upcoming dates at the moment.
+    year: Year
+    instrumentation: Instrumentation
+    duration: Duration
+    gallery: Gallery
+    image: image
+    portraitAlt: Portrait of
+    siteDescription: Florian Wessel is a composer based in Berlin. Works, calendar and biography.
+    language: Language
+    navMain: Main
+    navFooter: Footer
+    media: Media
+    video: video
+    audio: audio
+    loadVideo: "Load video from {provider}"
+    loadAudio: "Load audio from {provider}"
+    embedNote: "Clicking loads content from {provider}. Their {policy} applies."
+    privacyPolicy: privacy policy
+    watchOn: "Watch on {provider}"
+    listenOn: "Listen on {provider}"
+    notFound: Page not found.
+  de:
+    works: Werke
+    calendar: Kalender
+    info: Info
+    imprint: Impressum
+    upcoming: Demnächst
+    past: Vergangen
+    performances: Aufführungen
+    details: Mehr Infos
+    fullCalendar: Ganzer Kalender
+    completeList: Vollständiges Werkverzeichnis
+    selectedWorks: Ausgewählte Werke
+    noUpcoming: Zurzeit keine Termine.
+    year: Jahr
+    instrumentation: Besetzung
+    duration: Dauer
+    gallery: Galerie
+    image: Bild
+    portraitAlt: Porträt von
+    siteDescription: Florian Wessel ist Komponist und lebt in Berlin. Werke, Kalender und Biografie (Platzhalter).
+    language: Sprache
+    navMain: Hauptnavigation
+    navFooter: Fußnavigation
+    media: Medien
+    video: Video
+    audio: Audio
+    loadVideo: "Video von {provider} laden"
+    loadAudio: "Audio von {provider} laden"
+    embedNote: "Ein Klick lädt Inhalte von {provider}. Es gilt deren {policy}."
+    privacyPolicy: Datenschutzerklärung
+    watchOn: "Auf {provider} ansehen"
+    listenOn: "Auf {provider} anhören"
+    notFound: Seite nicht gefunden.

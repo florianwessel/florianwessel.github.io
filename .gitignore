@@ -3,3 +3,6 @@ _site/
 
 # Private docs (not for the public repo)
 docs/private/
+
+# Source material from Florian (imported into the site, not tracked in place)
+import/

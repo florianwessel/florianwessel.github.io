@@ -1,0 +1,8 @@
+<nav class="lang-switch" aria-label="{{ 'language' | t }}">
+  {%- for a in alts -%}
+    {%- if not loop.first %}<span class="lang-switch__sep" aria-hidden="true">·</span>{% endif -%}
+    {%- if a.current %}<span aria-current="true">{{ a.code | upper }}</span>
+    {%- else %}<a href="{{ a.url }}" lang="{{ a.code }}" hreflang="{{ a.code }}" data-lang="{{ a.code }}" title="{{ a.name }}">{{ a.code | upper }}</a>
+    {%- endif -%}
+  {%- endfor -%}
+</nav>
