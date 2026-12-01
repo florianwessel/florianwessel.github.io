@@ -56,10 +56,8 @@ Waiting for input from Florian; the site works without them.
 - **Higher-resolution images** for *absinthe* (`media/absinthe.png`, source 740 px wide) and
   *Sieben Improvisationen mit Disklavier* (`media/sieben-improvisationen.jpg`, source 1024 px
   wide). Both look slightly soft at full width on the work pages.
-- **English title** for *Sieben Improvisationen mit Disklavier*: currently the German title is
-  used in both languages, like all other works (except "Diverse Chorbearbeitungen" → "Various
-  choral arrangements").
-- **Order within the same year** in the complete list of works is alphabetical, not Florian's
-  own order (e.g. 2017, 2013, 2012). If it matters, add an optional order field (e.g.
-  `order: 1`) next to `sortYear` and use it as the tie-breaker in the `works` collection
-  (`eleventy.config.js`).
+- **Impressum and privacy policy:** the Impressum page is hidden (`permalink: false` in
+  `pages/imprint.md`) until Florian's name, a serviceable postal address ("ladungsfähige
+  Anschrift"), e-mail and a second contact channel (e.g. phone) are available. A privacy policy
+  (Datenschutzerklärung, e.g. from datenschutz-generator.de, free tier) still has to be created
+  and added as its own page.

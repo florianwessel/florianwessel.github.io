@@ -821,7 +821,18 @@ Only the heading text and the content change.</p>
 <hr>
 <h2 id="11-imprint-and-privacy-policy">11. Imprint and privacy policy</h2>
 <p><code>pages/imprint.md</code> contains the <strong>Impressum</strong> (imprint), required by German law. It must state
-the full name, a postal address and contact details. It's linked in the footer of every page.</p>
+the full name, a postal address where official documents can be delivered (no P.O. box), an
+e-mail address and a second way to get in touch (usually a phone number). When it is published,
+it's linked in the footer of every page.</p>
+<p><strong>Showing and hiding the Impressum:</strong> while its content is incomplete, the page is switched off.
+In <code>pages/imprint.md</code> the line reads:</p>
+<pre><code class="language-yaml">permalink: false
+</code></pre>
+<p>To publish it, replace that line with:</p>
+<pre><code class="language-yaml">permalink: &quot;/{{ language.code }}/imprint/&quot;
+</code></pre>
+<p>The page then appears at <code>/en/imprint/</code> and <code>/de/imprint/</code>, and the footer link appears
+automatically. Switching back to <code>permalink: false</code> removes both again.</p>
 <p>Use the same language sections as everywhere else:</p>
 <pre><code class="language-markdown">---
 layout: page.njk

@@ -8,8 +8,8 @@ instrumentation:
   en: for double-bell trumpet, loudspeaker mute and live electronics
   de: für Doppeltrichter-Trompete, Lautsprecherdämpfer und Live-Elektronik
 credit:
-  en: "Premiere: September 2024 – Nathan Plante (trumpet), Florian Wessel (sound direction)"
-  de: "Uraufführung: September 2024 – Nathan Plante (Trompete), Florian Wessel (Klangregie)"
+  en: "Premiere: 10 September 2024, BKA-Theater Berlin, concert series “Unerhörte Musik” – Nathan Plante (trumpet), Florian Wessel (sound direction)"
+  de: "Uraufführung: 10. September 2024, BKA-Theater Berlin, Konzertreihe „Unerhörte Musik“ – Nathan Plante (Trompete), Florian Wessel (Klangregie)"
 ---
 > “…well now let me give you the tested recipe.\
 > Ready?\

@@ -17,8 +17,8 @@ Every page exists once per language under `/en/…` and `/de/…`. Templates liv
 - **Complete list of works** (`/xx/works/list/`): all works, chronological: title (linked) – instrumentation (duration) (year).
 - **Work detail** (`/xx/works/<slug>/`, source `works/<slug>.md`): 16:9 hero image → title → meta sidebar (year, instrumentation, duration) beside the description (Markdown, quotations/poems as blockquotes) → credit line in italics (premiere) → video/audio (click-to-load YouTube/Vimeo/SoundCloud, or local file) → gallery → **performances** of this work (upcoming/past), filtered from `calendar.yml`, the single source of events.
 - **Calendar** (`/xx/calendar/`): Upcoming and Past lists from `calendar.yml`; each row: date (+ time) · work(s) with optional note and performers · venue, city, country · optional "Details ↗" link. The split is done at build time and re-checked in the browser.
-- **Imprint** (`/xx/imprint/`, source `pages/imprint.md`).
-- **Footer:** nav repeated, social links (only non-empty ones from `_data/site.json`), e-mail, EN · DE switcher, imprint link, copyright.
+- **Imprint** (`/xx/imprint/`, source `pages/imprint.md`): currently **hidden** (`permalink: false`) until the content is complete; the footer link only appears when the page is built.
+- **Footer:** nav repeated, social links (only non-empty ones from `_data/site.json`), e-mail, EN · DE switcher, imprint link (only when the imprint is published), copyright.
 - **Not built yet:** see `docs/roadmap.md` (possible features and non-blocking open content points). Check it before proposing new features, and remove items from it when they are done.
 
 ## Decisions made

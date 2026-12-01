@@ -4,7 +4,8 @@ layout: page.njk
 title:
   en: Imprint
   de: Impressum
-permalink: "/{{ language.code }}/imprint/"
+# Hidden until the content is complete. To publish: replace `false` with "/{{ language.code }}/imprint/"
+permalink: false
 ---
 <!-- lang: en -->
 **Placeholder.** German law requires an Impressum (imprint) with the site owner's full name, postal address and contact details.

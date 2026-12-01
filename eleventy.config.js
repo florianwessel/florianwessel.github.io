@@ -333,6 +333,13 @@ export default function (eleventyConfig) {
     });
   });
 
+  // URL of the page with the given descKey in a language, or "" if it isn't built
+  // (e.g. the imprint while it has `permalink: false`). Used to show/hide footer links.
+  eleventyConfig.addFilter("pageUrl", (all, descKey, lang) => {
+    const p = (all || []).find((i) => i.data?.descKey === descKey && i.data?.lang === lang && i.url);
+    return p ? p.url : "";
+  });
+
   // SEO
   eleventyConfig.addFilter("absoluteUrl", (p) => absUrl(p));
   eleventyConfig.addFilter("metaDescription", function () { return metaDescription(this.ctx); });

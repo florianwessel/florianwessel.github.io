@@ -9,8 +9,8 @@ instrumentation:
   en: for bass-baritone, slate plates with transducers and 8-channel live electronics, on texts by Else Lasker-Schüler
   de: für Bass-Bariton, Schieferplatten mit Transducern und 8-kanalige Live-Elektronik, nach Texten von Else Lasker-Schüler
 credit:
-  en: "Premiere: April 2024 – Frank Wörner (bass), Florian Wessel (sound direction)"
-  de: "Uraufführung: April 2024 – Frank Wörner (Bass), Florian Wessel (Klangregie)"
+  en: "Premiere: 27 April 2024, Hochschule für Musik Saar, Saarbrücken – Frank Wörner (bass), Florian Wessel (sound direction)"
+  de: "Uraufführung: 27. April 2024, Hochschule für Musik Saar, Saarbrücken – Frank Wörner (Bass), Florian Wessel (Klangregie)"
 ---
 > „Fänd ich den Schatten\
 > Eines süßen Herzens.

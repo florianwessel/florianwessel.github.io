@@ -11,3 +11,25 @@
     de: Radialsystem V, Konzertreihe „UA Berlin“
   city: Berlin
   country: { en: Germany, de: Deutschland }
+
+- date: 2024-04-27
+  works: [so-hin-und-her]
+  note: { en: premiere, de: Uraufführung }
+  performers:
+    en: Frank Wörner (bass), Florian Wessel (sound direction)
+    de: Frank Wörner (Bass), Florian Wessel (Klangregie)
+  venue: Hochschule für Musik Saar
+  city: Saarbrücken
+  country: { en: Germany, de: Deutschland }
+
+- date: 2024-09-10
+  works: [stuffed-vanilla-wafers]
+  note: { en: premiere, de: Uraufführung }
+  performers:
+    en: Nathan Plante (trumpet), Florian Wessel (sound direction)
+    de: Nathan Plante (Trompete), Florian Wessel (Klangregie)
+  venue:
+    en: BKA-Theater, concert series “Unerhörte Musik”
+    de: BKA-Theater, Konzertreihe „Unerhörte Musik“
+  city: Berlin
+  country: { en: Germany, de: Deutschland }

@@ -73,7 +73,7 @@ Events are split into upcoming and past by date (Europe/Berlin) at build time, a
 
 - `pages/info.md` – home/info page (both languages, `<!-- lang: xx -->` sections)
 - Home page images: the `portrait` and `hero` list in `_data/home.yml` (`src` = file in `media/`, `alt` text required, `caption` optional). Currently only the first entry is shown. Prepare images with `npm run images` (see Images) and keep the subject near the centre, because the photo is cropped to 16:9 on desktop.
-- `pages/imprint.md` – Impressum; must be filled in before launch
+- `pages/imprint.md` – Impressum; currently hidden (`permalink: false`) until the content is complete. To publish, set `permalink: "/{{ language.code }}/imprint/"`; the footer link appears automatically (`pageUrl` filter)
 - `_data/site.json` – name, site `url`, email, social links (empty string hides a link)
 
 ## SEO

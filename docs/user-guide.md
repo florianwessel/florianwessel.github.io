@@ -696,7 +696,25 @@ Only the heading text and the content change.
 ## 11. Imprint and privacy policy
 
 `pages/imprint.md` contains the **Impressum** (imprint), required by German law. It must state
-the full name, a postal address and contact details. It's linked in the footer of every page.
+the full name, a postal address where official documents can be delivered (no P.O. box), an
+e-mail address and a second way to get in touch (usually a phone number). When it is published,
+it's linked in the footer of every page.
+
+**Showing and hiding the Impressum:** while its content is incomplete, the page is switched off.
+In `pages/imprint.md` the line reads:
+
+```yaml
+permalink: false
+```
+
+To publish it, replace that line with:
+
+```yaml
+permalink: "/{{ language.code }}/imprint/"
+```
+
+The page then appears at `/en/imprint/` and `/de/imprint/`, and the footer link appears
+automatically. Switching back to `permalink: false` removes both again.
 
 Use the same language sections as everywhere else:
 

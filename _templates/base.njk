@@ -47,8 +47,8 @@
 </head>
 <body>
   {% set base = "/" + lang + "/" %}
-  {% set inWorks = page.url.startsWith(base + "works/") %}
-  {% set inCalendar = page.url.startsWith(base + "calendar/") %}
+  {% set inWorks = page.url and page.url.startsWith(base + "works/") %}
+  {% set inCalendar = page.url and page.url.startsWith(base + "calendar/") %}
   {% set inInfo = page.url == base %}
   <header class="site-header">
     <div class="container site-header__inner">
@@ -84,7 +84,8 @@
         {% if site.email %}<li><a href="mailto:{{ site.email }}">Email</a></li>{% endif %}
       </ul>
       {% include "partials/lang-switch.njk" %}
-      <p class="site-footer__meta"><a href="{{ base }}imprint/">{{ "imprint" | t }}</a> <span>© {{ currentYear }} {{ site.name }}</span></p>
+      {% set imprintUrl = collections.all | pageUrl("descImprint", lang) %}
+      <p class="site-footer__meta">{% if imprintUrl %}<a href="{{ imprintUrl }}">{{ "imprint" | t }}</a> {% endif %}<span>© {{ currentYear }} {{ site.name }}</span></p>
     </div>
   </footer>
   <script src="{{ "/js/site.js" | asset }}" defer></script>
