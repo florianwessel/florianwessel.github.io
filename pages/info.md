@@ -14,11 +14,13 @@ He studied composition with Arnulf Herrmann, first for his bachelor’s degree a
 
 Since 2019 he has been teaching at the Hochschule für Musik Saar, including orchestration, polyphony, electronic music and interdisciplinary composition. In the 2026/27 academic year he is guest professor of composition there.
 
+<!--
 ## Lessons
 
 Private lessons in composition and electronic music as well as music theory, ear training and piano. This includes targeted preparation for entrance exams at music universities and guidance while working on your own pieces and projects.
 
 In Saarbrücken or online. Enquiries are welcome by [e-mail](mailto:{{ site.email }}).
+-->
 
 <!-- lang: de -->
 **Florian Wessel** komponiert Instrumentalmusik, elektroakustische Musik und Werke mit Live-Elektronik. Besonders interessiert ihn das Zusammenspiel von Instrument und Elektronik in hybriden Klangkörpern.
@@ -29,8 +31,10 @@ Er studierte Komposition bei Arnulf Herrmann, zunächst im Bachelor an der Hochs
 
 Seit 2019 unterrichtet er an der Hochschule für Musik Saar, u. a. Instrumentation, Polyphonie, elektronische Musik und interdisziplinäres Komponieren. Im Studienjahr 2026/27 ist er dort Gastprofessor für Komposition.
 
+<!--
 ## Unterricht
 
 Einzelunterricht in Komposition und elektronischer Musik sowie in Musiktheorie, Gehörbildung und Klavier. Dazu gehören die gezielte Vorbereitung auf Aufnahmeprüfungen an Musikhochschulen und die Begleitung bei der Arbeit an eigenen Stücken und Projekten.
 
 In Saarbrücken oder online. Anfragen gern per [E-Mail](mailto:{{ site.email }}).
+-->
