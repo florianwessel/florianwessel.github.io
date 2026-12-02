@@ -185,7 +185,9 @@ time, .tnum { font-variant-numeric: tabular-nums; }
 .nav { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-m); font-size: var(--text-nav); }
 .nav a { text-decoration: none; }
 .nav a[aria-current="page"] { color: var(--accent); }
-.site-header__end { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2xs) var(--space-m); }
+/* Nav + language switcher: fills the rest of its line and aligns right, also when it wraps
+   below the site name on narrow screens (no "hanging" switcher at the left edge). */
+.site-header__end { flex: 1 1 auto; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: flex-end; gap: var(--space-2xs) var(--space-m); }
 
 /* Language switcher */
 .lang-switch { display: flex; gap: var(--space-2xs); align-items: baseline; font-size: var(--text-meta); color: var(--text-muted); }
@@ -216,7 +218,8 @@ time, .tnum { font-variant-numeric: tabular-nums; }
 }
 .site-footer__inner { display: flex; flex-wrap: wrap; gap: var(--space-s) var(--space-xl); align-items: baseline; }
 .site-footer__inner .social { list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-m); }
-.site-footer__meta { margin: 0 0 0 auto; display: flex; gap: var(--space-m); }
+/* Right-aligned group (EN · DE switcher, imprint link, copyright); stays right when it wraps */
+.site-footer__meta { margin: 0 0 0 auto; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: flex-end; gap: var(--space-2xs) var(--space-m); }
 
 /* Prose */
 .prose { max-width: var(--measure); }
