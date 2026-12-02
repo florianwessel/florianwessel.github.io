@@ -53,14 +53,12 @@
   <header class="site-header">
     <div class="container site-header__inner">
       <a class="site-name" href="{{ base }}">{{ site.name }}</a>
-      <div class="site-header__end">
-        <nav class="nav" aria-label="{{ 'navMain' | t }}">
-          <a href="{{ base }}works/"{% if inWorks %} aria-current="page"{% endif %}>{{ "works" | t }}</a>
-          <a href="{{ base }}calendar/"{% if inCalendar %} aria-current="page"{% endif %}>{{ "calendar" | t }}</a>
-          <a href="{{ base }}"{% if inInfo %} aria-current="page"{% endif %}>{{ "info" | t }}</a>
-        </nav>
-        {% include "partials/lang-switch.njk" %}
-      </div>
+      <nav class="nav site-header__nav" aria-label="{{ 'navMain' | t }}">
+        <a href="{{ base }}works/"{% if inWorks %} aria-current="page"{% endif %}>{{ "works" | t }}</a>
+        <a href="{{ base }}calendar/"{% if inCalendar %} aria-current="page"{% endif %}>{{ "calendar" | t }}</a>
+        <a href="{{ base }}"{% if inInfo %} aria-current="page"{% endif %}>{{ "info" | t }}</a>
+      </nav>
+      {% include "partials/lang-switch.njk" %}
     </div>
   </header>
 
@@ -70,7 +68,7 @@
 
   <footer class="site-footer">
     <div class="container site-footer__inner">
-      <nav class="nav" aria-label="{{ 'navFooter' | t }}">
+      <nav class="nav site-footer__nav" aria-label="{{ 'navFooter' | t }}">
         <a href="{{ base }}works/">{{ "works" | t }}</a>
         <a href="{{ base }}calendar/">{{ "calendar" | t }}</a>
         <a href="{{ base }}">{{ "info" | t }}</a>
@@ -84,11 +82,8 @@
         {% if site.email %}<li><a href="mailto:{{ site.email }}">Email</a></li>{% endif %}
       </ul>
       {% set imprintUrl = collections.all | pageUrl("descImprint", lang) %}
-      <div class="site-footer__meta">
-        {% include "partials/lang-switch.njk" %}
-        {% if imprintUrl %}<a href="{{ imprintUrl }}">{{ "imprint" | t }}</a>{% endif %}
-        <span>© {{ currentYear }} {{ site.name }}</span>
-      </div>
+      {% include "partials/lang-switch.njk" %}
+      <p class="site-footer__legal">{% if imprintUrl %}<a href="{{ imprintUrl }}">{{ "imprint" | t }}</a>{% endif %}<span>© {{ currentYear }} {{ site.name }}</span></p>
     </div>
   </footer>
   <script src="{{ "/js/site.js" | asset }}" defer></script>

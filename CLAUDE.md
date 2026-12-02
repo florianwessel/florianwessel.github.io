@@ -11,14 +11,14 @@ Build a modern personal portfolio site (composer/artist style) for a static host
 Every page exists once per language under `/en/…` and `/de/…`. Templates live in `_templates/`; visual details are in `docs/design-system.md`.
 
 - **Root `/`:** tiny page that forwards to the visitor's language (stored choice, then browser language, otherwise English); plain language links as fallback. Bilingual `404.html`.
-- **Header:** site name (the largest text on every page), nav **Works · Calendar · Info**, subtle **EN · DE** switcher (links to the same page in the other language).
+- **Header:** site name (the largest text on every page), nav **Works · Calendar · Info**, subtle **EN · DE** switcher (links to the same page in the other language). One line from 48em; below that two designed rows (name + switcher, then nav), no automatic wrapping.
 - **Info / home** (`/en/`, `/de/`, source `pages/info.md`): hero photo at container width (16:9 on desktop, from `_data/home.yml`, first entry of a list prepared for a later carousel) → page title → intro paragraph (larger) and `##` sections (currently Biography, Lessons) with the portrait beside them, top-aligned with the intro → the next three upcoming events and a link to the calendar.
 - **Works** (`/xx/works/`): grid of works with `featured: true` (4:3 image, title, "year · instrumentation" below), newest first; link to the complete list.
 - **Complete list of works** (`/xx/works/list/`): all works, chronological: title (linked) – instrumentation (duration) (year).
 - **Work detail** (`/xx/works/<slug>/`, source `works/<slug>.md`): 16:9 hero image → title → meta sidebar (year, instrumentation, duration) beside the description (Markdown, quotations/poems as blockquotes) → credit line in italics (premiere) → video/audio (click-to-load YouTube/Vimeo/SoundCloud, or local file) → gallery → **performances** of this work (upcoming/past), filtered from `calendar.yml`, the single source of events.
 - **Calendar** (`/xx/calendar/`): Upcoming and Past lists from `calendar.yml`; each row: date (+ time) · work(s) with optional note and performers · venue, city, country · optional "Details ↗" link. The split is done at build time and re-checked in the browser.
 - **Imprint** (`/xx/imprint/`, source `pages/imprint.md`): currently **hidden** (`permalink: false`) until the content is complete; the footer link only appears when the page is built.
-- **Footer:** nav repeated, social links (only non-empty ones from `_data/site.json`) and e-mail on the left; EN · DE switcher, imprint link (only when the imprint is published) and copyright right-aligned.
+- **Footer:** nav, social links (only non-empty ones from `_data/site.json`) and e-mail on the left; EN · DE switcher, imprint link (only when the imprint is published) and copyright on the right. One line from 48em; below that three designed rows (nav / contact / switcher + legal).
 - **Not built yet:** see `docs/roadmap.md` (possible features and non-blocking open content points). Check it before proposing new features, and remove items from it when they are done.
 
 ## Decisions made

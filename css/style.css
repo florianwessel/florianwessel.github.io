@@ -168,12 +168,25 @@ time, .tnum { font-variant-numeric: tabular-nums; }
 
 /* Header / nav */
 .site-header { padding-block: var(--space-l); }
+/* Header layout: designed rows instead of automatic wrapping.
+   Narrow:  [name ........ EN·DE]      Wide (≥ 48em): [name ...... nav  EN·DE]
+            [nav               ]                                                  */
 .site-header__inner {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas: "name lang" "nav nav";
   align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-xs) var(--space-l);
+  gap: var(--space-s) var(--space-s);
+}
+.site-name { grid-area: name; white-space: nowrap; }
+.site-header__nav { grid-area: nav; }
+.site-header__inner > .lang-switch { grid-area: lang; }
+@media (min-width: 48em) {
+  .site-header__inner {
+    grid-template-columns: 1fr auto auto;
+    grid-template-areas: "name nav lang";
+    column-gap: var(--space-xl);
+  }
 }
 .site-name {
   font-size: var(--text-brand);
@@ -185,15 +198,11 @@ time, .tnum { font-variant-numeric: tabular-nums; }
 .nav { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-m); font-size: var(--text-nav); }
 .nav a { text-decoration: none; }
 .nav a[aria-current="page"] { color: var(--accent); }
-/* Nav + language switcher: fills the rest of its line and aligns right, also when it wraps
-   below the site name on narrow screens (no "hanging" switcher at the left edge). */
-.site-header__end { flex: 1 1 auto; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: flex-end; gap: var(--space-2xs) var(--space-m); }
 
 /* Language switcher */
 .lang-switch { display: flex; gap: var(--space-2xs); align-items: baseline; font-size: var(--text-meta); color: var(--text-muted); }
 .lang-switch a { text-decoration: none; }
 .lang-switch [aria-current="true"] { color: var(--text); }
-.site-header__end .lang-switch { margin-left: var(--space-m); }
 
 /* Root redirect page and 404 */
 .landing { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-s); text-align: center; padding: var(--space-xl) var(--gutter); }
@@ -216,10 +225,28 @@ time, .tnum { font-variant-numeric: tabular-nums; }
   font-size: var(--text-meta);
   color: var(--text-muted);
 }
-.site-footer__inner { display: flex; flex-wrap: wrap; gap: var(--space-s) var(--space-xl); align-items: baseline; }
-.site-footer__inner .social { list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-m); }
-/* Right-aligned group (EN · DE switcher, imprint link, copyright); stays right when it wraps */
-.site-footer__meta { margin: 0 0 0 auto; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: flex-end; gap: var(--space-2xs) var(--space-m); }
+/* Footer layout: designed rows instead of automatic wrapping.
+   Narrow:  [nav                ]      Wide (≥ 48em): [nav  contact ...... EN·DE  legal]
+            [contact            ]
+            [EN·DE ........ legal]                                                     */
+.site-footer__inner {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas: "nav nav" "contact contact" "lang legal";
+  align-items: baseline;
+  gap: var(--space-s) var(--space-l);
+}
+.site-footer__nav { grid-area: nav; }
+.site-footer__inner .social { grid-area: contact; list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-m); }
+.site-footer__inner > .lang-switch { grid-area: lang; }
+.site-footer__legal { grid-area: legal; margin: 0; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-2xs) var(--space-m); }
+@media (min-width: 48em) {
+  .site-footer__inner {
+    grid-template-columns: auto auto 1fr auto auto;
+    grid-template-areas: "nav contact . lang legal";
+    column-gap: var(--space-xl);
+  }
+}
 
 /* Prose */
 .prose { max-width: var(--measure); }
